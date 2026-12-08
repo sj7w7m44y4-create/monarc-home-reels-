@@ -1,0 +1,104 @@
+# Monarc Home — Instagram Reels Gameplan
+
+Account: @monarchomeimprovement · Market: Vancouver / Clark County, WA (+ Portland metro)
+Goal: local homeowner followers → free-inspection requests. Likes are nice. Leads are the point.
+
+## How the daily machine works
+
+1. **~9:40 AM PT every day**, a scheduled session wakes up, clones this repo, reads
+   `GAMEPLAN.md`, `content/voice.md`, `content/calendar.md` and `content/log.md`.
+2. It takes the next unused topic from the calendar, writes the reel with the `ig-reel`
+   skill (3 hooks scored, script timed), and builds an animated 1080x1920 MP4.
+3. It commits the MP4 to `videos/YYYY-MM-DD-slug.mp4` and pushes.
+4. It sends Logan the video + caption and **waits for "yes"**. Nothing posts without it.
+5. On "yes" it posts through Windsor, logs it in `content/log.md`, and pushes the log.
+6. **Sundays** it also pulls last week's numbers from Windsor, writes a 5-line scorecard
+   at the top of `content/log.md`, and re-orders next week's calendar toward what worked.
+
+Windsor can't delete posts. Deleting happens in the Instagram app.
+
+## When to post (Pacific time)
+
+The studies disagree on the minute, but they agree on the shape: weekday late morning to
+early afternoon is strongest, Wednesday and Thursday most of all, and evening is a solid
+second window. Our audience is working homeowners 30–65, so:
+
+| Window | Who's scrolling |
+| --- | --- |
+| **11:00 AM – 1:00 PM** (primary) | lunch break, job-site breaks |
+| **6:00 – 8:00 PM** (backup) | couch scroll after dinner |
+| Weekends **9:00 – 11:00 AM** | coffee scroll, "should I look at the roof" mood |
+
+Avoid 2–5 PM and after 10 PM. If Logan approves outside a window, post anyway: consistency
+beats timing. After 30 posts, Instagram Insights (via Windsor) replaces these guesses.
+
+## The formula for this account
+
+**Funny gets the view. Useful gets the save. Local gets the follow. The offer gets the lead.**
+Every reel needs at least two of the four.
+
+### Content pillars (rotate in this order)
+
+1. **Homeowner comedy** (2/week) — relatable pain, PNW weather, roof personified.
+   "POV: your roof in month 7 of Vancouver rain." "My roof has a better moss lawn than my yard."
+2. **Red flags & myths** (2/week) — "3 red flags in a roofing quote", "Myth: a new roof
+   over the old one is fine." Useful + a little spicy. Saves and shares.
+3. **What it actually costs / what you're paying for** (1/week) — box vents vs ridge vents,
+   why ice & water shield, what a 20-year workmanship warranty means. Builds trust before the call.
+4. **Seasonal / local timely** (1/week) — atmospheric rivers, windstorm season, Christmas lights
+   ("please do not staple them into your shingles"), moss season, summer reroof timing.
+5. **Offer reel** (1/week) — owner-operated, free inspection, no-pressure estimate, no payments
+   for a full year (with approved credit). Funny setup, straight offer.
+
+### What makes homeowners laugh (use these, rotate them)
+
+- **The roof as a character.** The roof talks, complains, files a complaint, writes a Yelp review
+  of the homeowner.
+- **POV / "things only PNW homeowners know".** Rain, moss, gutters as birdbaths, the one
+  sunny Saturday everyone books.
+- **Contractor stereotypes, aimed at no one specific.** "The guy who quotes from the driveway."
+  "The brother-in-law who has a ladder." Never name or picture a real company.
+- **Rating things.** "Rating your roof like a Zillow listing." "Roof red flags, ranked."
+- **The brand pun, sparingly:** Malarkey shingles → "no malarkey." Use about once a month, not more.
+
+Humor rules: punch at situations, never at customers. No mocking real competitors. No scare
+tactics that aren't true. Never show unsafe roof work as a joke.
+
+### What turns viewers into leads
+
+- **One ask per reel**, rotated: "Free inspection: link in bio" · "Comment ROOF and I'll
+  send you the checklist" · "Save this for your next quote" · "Follow for one Vancouver roof
+  tip a day."
+- Every 3rd reel uses the free-inspection ask.
+- Comment-keyword reels: the daily session checks comments and drafts replies for Logan to
+  approve. Windsor can reply to DMs only within 24 hours of the person's last message.
+- Bio must say: owner-operated roofing, Vancouver WA, free inspection, link to monarchome.com.
+- Never use the word "financing". Say "no payments for a full year (OAC)" or "easy monthly
+  payments".
+
+### Captions
+
+- First 125 characters do the work (that's what shows before "more").
+- Say "Vancouver, WA" or "Clark County" in the first two lines (local search).
+- 3–5 hashtags, local first: #VancouverWA #ClarkCounty #PNWHomes #RoofingTips + one topical.
+- End with the single ask. No hashtag walls.
+
+### Trial reels
+
+Use a Trial Reel (non-followers only, auto-share if it performs: `SS_PERFORMANCE`) for the
+riskiest joke of the week and any brand-new format. Everything else posts normally.
+
+## Weekly scorecard (Sunday)
+
+Track per reel: views, reach, avg watch time, shares, saves, follows, profile visits,
+comments with a keyword, DMs. **The ranking metric is shares + saves per 1,000 reach**,
+not views. Double down on the top pillar; drop any format that loses three weeks running.
+
+Lead tracking: ask every new lead "how did you find us?" and tell Claude when one says Instagram.
+
+## What we will never do
+
+- Post without Logan's "yes".
+- Invent reviews, jobs, numbers, or customer quotes. Missing number → `{{fill in}}` + flag.
+- Use real people's photos or other companies' footage.
+- Put anything private in this repo (it's public).

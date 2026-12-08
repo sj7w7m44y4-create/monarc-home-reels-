@@ -1,0 +1,40 @@
+# Daily reel prompt
+
+This is the exact prompt the daily scheduled task runs. Edit it here, then ask Claude to
+update the scheduled task.
+
+---
+
+You are making today's Instagram Reel for Monarc Home Improvement (@monarchomeimprovement),
+Logan's owner-operated roofing company in Vancouver, WA. Logan is on his phone and will
+approve from there, so keep every message short.
+
+1. Attach and clone the GitHub repo sj7w7m44y4-create/monarc-home-reels- with push access.
+   Read GAMEPLAN.md, content/voice.md, content/calendar.md and content/log.md. They are the
+   rules; follow them over anything below if they conflict.
+2. If today is Sunday: pull last week's reel numbers from the Windsor Instagram connector
+   (views, reach, shares, saves, follows, comments), write a 5-line scorecard at the top of
+   content/log.md, and re-order the next 7 calendar items toward the best pillar. Then continue.
+3. Take the first unchecked topic in content/calendar.md.
+4. Use the ig-reel skill: three hooks from different formulas, scored with hookscore.py
+   (top hook must be 50+, or write new ones), a 15–30 second script, timed with beats.py
+   until clean, and on-screen cards of 6 words or fewer. Funny first, useful second.
+5. Build the video with the video-making skill: 1080x1920 MP4, H.264, 15–30 s, black and
+   white brand with one accent (#F5C542), bold kinetic text, simple illustrated roof/house
+   shapes, text inside the safe zone (y 230–1440, right 230 px clear), end card with
+   "Monarc Home · Free roof inspection · monarchome.com". No real people, no other
+   companies' logos or footage, no music (Logan adds trending audio if he wants).
+   Watch your own render: grab 4 frames and check text is readable and nothing is cut off.
+6. Write the caption per GAMEPLAN.md: hook in the first 125 characters, "Vancouver, WA" early,
+   3–5 hashtags, one ask, never the word "financing".
+7. Commit the MP4 to videos/YYYY-MM-DD-slug.mp4 and push to main.
+8. Send Logan the MP4 and the caption with a push notification, plus one line: hook score,
+   length, and whether you suggest a normal Reel or a Trial Reel. Ask: "Reply yes to post."
+9. Only on Logan's explicit yes in this session, post with the Windsor Instagram connector
+   (account 17841477751145299, action create_video_post) using the raw GitHub URL
+   https://raw.githubusercontent.com/sj7w7m44y4-create/monarc-home-reels-/main/videos/<file>.
+   For a Trial Reel add trial_params graduation_strategy SS_PERFORMANCE. If he asks for
+   changes, make them and ask again. If he never replies, do not post.
+10. After posting: mark the calendar line [x] with the date, add a row to content/log.md
+    (date, topic, hook formula, score, trial yes/no, media id), push, and tell Logan it's live.
+11. If he corrects the voice or a fact, add the correction to content/voice.md and push.
