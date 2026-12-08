@@ -102,3 +102,11 @@ Lead tracking: ask every new lead "how did you find us?" and tell Claude when on
 - Invent reviews, jobs, numbers, or customer quotes. Missing number → `{{fill in}}` + flag.
 - Use real people's photos or other companies' footage.
 - Put anything private in this repo (it's public).
+
+## Posting accounts (Windsor.ai, connected Dec 8 2026) - every reel goes to all of these after Logan's "yes"
+- Instagram `17841477751145299` (monarchomeimprovement): action `create_video_post`, video_url = raw.githubusercontent URL. `delete_media` exists now.
+- Facebook Page `843085972228338` (Monarc Home), connector `facebook_organic`: action `create_reel` (3-90 s, 9:16), `description` = caption. `delete_post` exists.
+- TikTok `_0000xhKWkNKMjyMayUkk75U349em1yZrRRs` (Monarc Home), connector `tiktok_organic`: `create_video_post`. TikTok may refuse
+  the GitHub URL, and posts land PRIVATE until TikTok approves Windsor's app: tell Logan to make it public in the TikTok app.
+  If TikTok refuses the URL, send Logan the MP4 to upload himself.
+- Same caption everywhere; "Vancouver, WA" in the first two lines; one ask (free roof inspection / link in bio).
