@@ -1,18 +1,54 @@
-"""Adam voiceover. usage: voice.py MODEL_DIR lines.json OUT  (lines = [text, speed, gap after]; "Huss!" lines become quick 0.3 s bursts) -> OUT.wav + OUT.json"""
-import sys, json, numpy as np, soundfile as sf, librosa
+"""Monarc voiceover in the LOCKED house style (Logan approved Dec 8 2026; reference: roblox/assets/audio/reference-final-voice.mp3).
+
+usage: voice.py MODEL_DIR lines.json OUT   -> OUT.wav + OUT.json (line timings for captions)
+lines.json = [[text, speed, gap_after], ...]   speed is ignored for normal lines (house tempo is fixed);
+a line whose text starts with "huss" plays Logan's own "Huss Huss Huss" clip (assets/audio/huss.wav).
+
+Style: Kokoro am_adam, raised 7 semitones (pitch + formants, chipmunk/Roblox sound), tempo 1.12.
+Adam speaks slower by the pitch ratio and is then resampled up, so nothing is time-stretched (time-stretching causes echo).
+Each piece gets a tiny fade so cuts don't click; the huss is matched to the voice's loudness.
+"""
+import sys, os, json, numpy as np, soundfile as sf, librosa
 from kokoro_onnx import Kokoro
-md, lines_path, out = sys.argv[1:4]
-k = Kokoro(f"{md}/kokoro-v1.0.onnx", f"{md}/voices-v1.0.bin")
-sr = 24000; t = 0.3; parts = [np.zeros(int(0.3 * sr), np.float32)]; timing = []
-for text, speed, gap in json.load(open(lines_path)):
-    s, sr = k.create(text, voice="am_adam", speed=speed, lang="en-us")
-    idx = np.where(np.abs(s) > 0.01)[0]; s = s[max(idx[0] - 240, 0): idx[-1] + 480].astype(np.float32)
-    if text.lower().startswith("huss"):
-        s = librosa.effects.time_stretch(s, rate=(len(s) / sr) / 0.3).astype(np.float32)
-    d = len(s) / sr; timing.append({"text": text, "start": round(t, 3), "end": round(t + d, 3)})
-    parts += [s, np.zeros(int(gap * sr), np.float32)]; t += d + gap
-parts.append(np.zeros(int(2.6 * sr), np.float32))
-a = np.concatenate(parts); sf.write(out + ".wav", a, sr)
-json.dump({"lines": timing, "total": round(len(a) / sr, 3)}, open(out + ".json", "w"), indent=1)
-for x in timing: print(x)
-print("total", len(a) / sr)
+
+SR = 24000
+SEMITONES = 7
+TEMPO = 1.12
+R = 2 ** (SEMITONES / 12)
+HUSS = os.path.join(os.path.dirname(__file__), "..", "assets", "audio", "huss.wav")
+
+def fade(x, i=0.004, o=0.02):
+    x = x.copy(); ni, no = int(i * SR), int(o * SR)
+    x[:ni] *= np.linspace(0, 1, ni); x[-no:] *= np.linspace(1, 0, no) ** 2
+    return x
+
+def main(md, lines_path, out):
+    k = Kokoro(f"{md}/kokoro-v1.0.onnx", f"{md}/voices-v1.0.bin")
+    def say(text):
+        a, _ = k.create(text, voice="am_adam", speed=TEMPO / R, lang="en-us")
+        a, _ = librosa.effects.trim(a, top_db=35)
+        return librosa.resample(a, orig_sr=SR * R, target_sr=SR, res_type="soxr_vhq")
+    lines = json.load(open(lines_path))
+    clips = []
+    for text, _speed, gap in lines:
+        clips.append(("huss" if text.lower().startswith("huss") else "voice", text, say(text) if not text.lower().startswith("huss") else None, gap))
+    voices = [c[2] for c in clips if c[0] == "voice"]
+    pk = max(np.abs(v).max() for v in voices)
+    ref_rms = np.sqrt(np.mean(np.concatenate([v[np.abs(v) > .02 * pk] for v in voices]) ** 2)) / pk * 0.9
+    h, _ = librosa.load(HUSS, sr=SR)
+    h = h / np.sqrt(np.mean(h[np.abs(h) > .02] ** 2)) * ref_rms * 0.95
+    t = 0.3; parts = [np.zeros(int(0.3 * SR))]; timing = []
+    for kind, text, a, gap in clips:
+        s = fade(a / pk * 0.9) if kind == "voice" else h
+        d = len(s) / SR
+        timing.append({"text": text, "start": round(t, 3), "end": round(t + d, 3)})
+        parts += [s, np.zeros(int(gap * SR))]; t += d + gap
+    parts.append(np.zeros(int(2.6 * SR)))
+    a = np.concatenate(parts); a = a / (np.abs(a).max() * 1.05)
+    sf.write(out + ".wav", a.astype(np.float32), SR)
+    json.dump({"lines": timing, "total": round(len(a) / SR, 3)}, open(out + ".json", "w"), indent=1)
+    for x in timing: print(x)
+    print("total", len(a) / SR)
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4])

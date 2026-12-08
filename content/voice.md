@@ -27,11 +27,15 @@ before or heard horror stories. They want to feel smart, not sold to.
 - Website: monarchome.com · Phone on screen: (360) 409-3167 (confirm with Logan before
   switching to the GoHighLevel number).
 
-## Voiceover
-AI voice: Kokoro, voice `am_adam`, speed ~1.05 (Logan picked it, Dec 8 2026).
-Install each session: `pip install --break-system-packages kokoro-onnx soundfile`, then
-download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from
-https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/
+## Voiceover (LOCKED - Logan: "keep this EXACT audio style for all my future projects", Dec 8 2026)
+Reference: `roblox/assets/audio/reference-final-voice.mp3`. Match it every time.
+- Voice: Kokoro `am_adam`, raised 7 semitones with the formants (Roblox/chipmunk sound), tempo 1.12.
+  Never time-stretch the voice (it causes echo); `roblox/tools/voice.py` does it the right way.
+- Huss: always Logan's own clip `roblox/assets/audio/huss.wav` (one "Huss Huss Huss"). In lines.json write a line
+  starting with "Huss" and voice.py drops the clip in, matched to the voice's loudness. Never synthesize a huss.
+- Flow: ~0.22 s between sentences, ~0.14 s before the huss, ~0.18 s after it. Tiny fades on every cut.
+- No ElevenLabs needed. Model files: `kokoro-v1.0.onnx` and `voices-v1.0.bin` from
+  github.com/thewh1teagle/kokoro-onnx releases (model-files-v1.0), in `$HOME/tts` (tools/setup.sh does this).
 Burn word-level captions timed to the voice.
 
 ## Brand look
