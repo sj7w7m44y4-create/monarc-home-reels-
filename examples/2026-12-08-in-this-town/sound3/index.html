@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><script src="lib/sound.js"></script></head><body><script>
+(async()=>{
+const D=window.VO.total, L=window.VO.lines, S=i=>L[i].start, END=L[L.length-1].end+.45;
+const score=(k)=>{
+  [0.45,0.95,1.5].forEach((t,i)=>k.play('stamp',t,{gain:.35,pan:-.6+i*.6}));
+  [2.35,2.8,3.25,3.7].forEach(t=>{k.play('stamp',t,{gain:.7});k.play('click',t+.01,{gain:.5,f:2600});});
+  // close-up: two staples punch in, each with a crack
+  [S(1)+.15,S(1)+1.0].forEach(t=>{k.play('stamp',t,{gain:1.0});k.play('click',t,{gain:.8,f:3000});k.noise(t+.08,{dur:.12,filter:'bandpass',f:1800,q:2,gain:.35});});
+  k.play('pop',S(3),{gain:.35,f:420});
+  // clips snap on, then a clean chime on "zero holes"
+  [0,1,2].forEach(i=>{const t=S(4)+.15+i*.22+.22;k.play('click',t,{gain:.9,f:1700+i*200});k.play('tock',t+.01,{gain:.4,f:900});});
+  k.play('success',S(5)+.9,{gain:.4,f:'E6'});
+  [6,7,8].forEach(i=>{k.play('impact',S(i)-.05,{gain:.8});k.play('swish',S(i)-.12,{gain:.6});});
+  k.play('click',S(6)+.15,{gain:.7,f:1800});k.play('paper',S(7)+.05,{gain:.7,dur:.4});k.play('click',S(8),{gain:.8,f:1200});
+  const st=S(9)-.1;k.bed('rain',st,S(10),{gain:1.4});k.play('impact',st+.5,{gain:1.0});k.noise(st+.5,{dur:1.6,color:'brown',filter:'lowpass',f:[[0,600],[1.5,90]],gain:.55,verb:.4});
+  const fl=S(10)-.12, fe=S(11)-.1;
+  k.noise(fl,{dur:fe-fl,color:'brown',filter:'lowpass',f:420,gain:.22,a:.2,hold:fe-fl-.5,bus:'amb'});
+  for(let t=fl+.2;t<fe;t+=.38)k.play('tock',t,{gain:.3,f:1300+((t*7)%3)*150});
+  [fl+.3,fl+1.1,fl+1.9].forEach(t=>k.tone(t,{f:[[0,300],[.12,900]],dur:.16,gain:.18}));
+  const sr=S(11)-.1;for(let i=0;i<7;i++)k.play('blip',sr+.15+i*.21,{f:['E7','G7','D7','A7'][i%4],type:'sine',dur:.06,gain:.5,pan:.4});
+  for(let t=sr;t<END;t+=.32)k.play('tock',t,{gain:.18,f:260});
+  k.play('success',END+.05,{gain:.45,f:'C6'});
+};
+const r=await SOUND.renderOffline(score,D,48000,{voiceover:true});
+const u8=new Uint8Array(r.inter.buffer);let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));
+window.OUT={b64:btoa(s),peak:r.peak,frames:r.frames};window.ready=true;})();
+</script></body></html>
