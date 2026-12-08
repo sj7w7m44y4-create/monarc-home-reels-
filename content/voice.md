@@ -35,6 +35,8 @@ https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/
 Burn word-level captions timed to the voice.
 
 ## Brand look
+Logo: assets/logo.png (white script "Monarc" + HOME IMPROVEMENT on black). Use it on every end card.
+House style: 3D (three.js), nighttime, per examples/2026-12-08-christmas-lights-3d/.
 Black and white, script logo, white on black. One accent color allowed for emphasis
 (warm yellow #F5C542 reads well on black). Bold sans for on-screen text.
 

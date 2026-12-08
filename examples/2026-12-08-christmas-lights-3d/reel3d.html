@@ -13,11 +13,10 @@ canvas{position:absolute;left:0;top:0}
   <g id="pop"></g><g id="card" class="card"></g><g id="caps" class="cap"></g>
   <g id="end" opacity="0">
     <rect width="1080" height="1920" fill="#000"/>
-    <text x="455" y="800" text-anchor="middle" font-family="TeX Gyre Chorus" font-size="190" fill="#fff">Monarc Home</text>
-    <line x1="200" y1="860" x2="710" y2="860" stroke="#F5C542" stroke-width="5"/>
-    <text x="455" y="960" text-anchor="middle" class="card" font-size="86" fill="#F5C542">FREE ROOF INSPECTION</text>
-    <text x="455" y="1060" text-anchor="middle" class="cap" font-size="54" fill="#fff">monarchome.com</text>
-    <text x="455" y="1140" text-anchor="middle" class="cap" font-size="36" fill="#9a9aa5">Owner-operated · Vancouver, WA</text>
+    <image href="logo.png" x="-45" y="330" width="1000" height="667"/>
+    <text x="455" y="1030" text-anchor="middle" class="card" font-size="86" fill="#F5C542">FREE ROOF INSPECTION</text>
+    <text x="455" y="1120" text-anchor="middle" class="cap" font-size="54" fill="#fff">monarchome.com</text>
+    <text x="455" y="1195" text-anchor="middle" class="cap" font-size="36" fill="#9a9aa5">Owner-operated · Vancouver, WA</text>
   </g>
 </svg>
 <script type="module">
@@ -222,7 +221,7 @@ window.render=function(t){
   composer.render();
   overlay(t);
 };
-await document.fonts.ready;
+await document.fonts.ready;await new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src='logo.png';});
 window.render(0);window.ready=true;
 </script>
 </body></html>
