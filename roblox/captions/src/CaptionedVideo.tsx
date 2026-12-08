@@ -12,7 +12,8 @@ const useFont = () => {
   const [handle] = useState(() => delayRender('font'));
   useEffect(() => {
     const f = new FontFace('Montserrat', `url(${staticFile('Montserrat.ttf')}) format('truetype')`, { weight: '100 900' });
-    f.load().then((ff) => { (document.fonts as any).add(ff); continueRender(handle); }).catch(() => continueRender(handle));
+    const k = new FontFace('Kaushan', `url(${staticFile('KaushanScript.woff2')}) format('woff2')`);
+    Promise.all([f.load(), k.load()]).then(([ff, kk]) => { (document.fonts as any).add(ff); (document.fonts as any).add(kk); continueRender(handle); }).catch(() => continueRender(handle));
   }, [handle]);
 };
 
@@ -42,11 +43,12 @@ const EndCard: React.FC = () => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig();
   const a = interpolate(frame, [0, 6], [0, 1], { extrapolateRight: 'clamp' });
   const pop = spring({ frame, fps, config: { damping: 14, stiffness: 160 } });
-  const t2 = spring({ frame: frame - 8, fps, config: { damping: 14, stiffness: 160 } });
+  const t2 = spring({ frame: frame - 6, fps, config: { damping: 14, stiffness: 160 } });
   return (
     <AbsoluteFill style={{ backgroundColor: 'black', opacity: a, alignItems: 'center', justifyContent: 'center', fontFamily: 'Montserrat' }}>
-      <Img src={staticFile('logo.png')} style={{ width: 980, transform: `scale(${interpolate(pop, [0, 1], [0.85, 1])})`, marginTop: -160 }} />
-      <div style={{ marginTop: 10, transform: `translateY(${(1 - t2) * 40}px)`, opacity: t2, textAlign: 'center' }}>
+      <Img src={staticFile('logo.png')} style={{ width: 980, transform: `scale(${interpolate(pop, [0, 1], [0.85, 1])})`, marginTop: -200 }} />
+      <div style={{ marginTop: -40, transform: `translateY(${(1 - t2) * 40}px)`, opacity: t2, textAlign: 'center' }}>
+        <div style={{ fontFamily: 'Kaushan', fontSize: 120, color: 'white', marginBottom: 34, letterSpacing: 1 }}>360-409-3167</div>
         <div style={{ fontWeight: 900, fontSize: 74, color: '#F5C542', textTransform: 'uppercase', letterSpacing: 2 }}>Free roof inspection</div>
         <div style={{ fontWeight: 700, fontSize: 56, color: 'white', marginTop: 18, letterSpacing: 1 }}>monarchome.com</div>
       </div>
