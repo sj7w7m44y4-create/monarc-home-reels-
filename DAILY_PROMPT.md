@@ -49,3 +49,8 @@ approve from there, so keep every message short.
   OUT.silent.mp4; then mux: ffmpeg -i OUT.silent.mp4 -i OUT.wav -map 0:v -map 1:a -c:v copy -c:a aac -shortest
 - Captions: max ~17 characters per chunk, dark pill behind, current word yellow.
 - Playwright + /usr/bin/google-chrome are already on the machine. Full render ~1 min.
+- 3D version (three.js): examples/2026-12-08-christmas-lights-3d/reel3d.html. Setup: in the
+  render folder run `npm install three@0.170.0`, then
+  `python3 tools/render3d.py FOLDER reel3d.html OUT.json OUT [--frames ...]` (WebGL via
+  swiftshader; full render ~6 min). Keep bloom low (strength ~0.6, threshold ~0.82) and the
+  wide camera ~30 units back so the whole house fits.
