@@ -6,7 +6,7 @@ import { THREE, camPath, seg, lerp, ease, easeOut, clamp, rng } from '../engine.
 const HUSS_OFF = [0.014, 0.24, 0.428];   // the three breaths inside Logan's huss clip (s from the line start)
 
 export default {
-  duration: 17.46,
+  duration: (window.VO ? window.VO.total : 17.46),
   async setup(S, VO) {
     const L = VO.lines, st = (i) => L[i].start, en = (i) => L[i].end;
     const cut = (i) => st(i) - 0.08;

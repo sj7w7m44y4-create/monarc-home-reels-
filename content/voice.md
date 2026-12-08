@@ -27,16 +27,21 @@ before or heard horror stories. They want to feel smart, not sold to.
 - Website: monarchome.com · Phone on screen: (360) 409-3167 (confirm with Logan before
   switching to the GoHighLevel number).
 
-## Voiceover (LOCKED - Logan: "keep this EXACT audio style for all my future projects", Dec 8 2026)
-Reference: `roblox/assets/audio/reference-final-voice.mp3`. Match it every time.
-- Voice: Kokoro `am_adam`, raised 7 semitones with the formants (Roblox/chipmunk sound), tempo 1.12.
-  Never time-stretch the voice (it causes echo); `roblox/tools/voice.py` does it the right way.
-- Huss: always Logan's own clip `roblox/assets/audio/huss.wav` (one "Huss Huss Huss", background music removed). In lines.json write a line
-  starting with "Huss" and voice.py drops the clip in, matched to the voice's loudness. Never synthesize a huss.
-- Flow: ~0.22 s between sentences, ~0.14 s before the huss, ~0.18 s after it. Tiny fades on every cut.
-- No ElevenLabs needed. Model files: `kokoro-v1.0.onnx` and `voices-v1.0.bin` from
-  github.com/thewh1teagle/kokoro-onnx releases (model-files-v1.0), in `$HOME/tts` (tools/setup.sh does this).
-No music or sound effects in voice tests; music/SFX only get added when the full video is made.
+## Voiceover (LOCKED - Logan: "literally perfect", Dec 8 2026)
+DEFAULT = ElevenLabs Adam, pitched up to the Roblox meme sound, + Logan's own huss clip. Reference: `videos/2026-12-08-in-this-town-lights-roblox-v2.mp4`.
+How to make it for a new reel (fully automatic, no steps for Logan):
+1. ElevenLabs connector `creative_generate_speech`: voice_id `pNInz6obpgDQGcFmaJgB` ("Adam - Dominant, Firm"), model `eleven_v4`,
+   generations_count 1. Prompt = every script line EXCEPT the huss line, one line per row, in order. ~220 credits per reel.
+2. `creative_get_generations` -> download the take's preview_url with curl to `roblox/renders/EP/take.mp3`
+   (works because Logan allowed elevenlabsusercontent.com in his network settings).
+3. `tools/make_reel.sh EP` sees take.mp3 and runs `tools/voice_eleven.py`: splits the take into lines (one pause per sentence end),
+   pitches the whole take up to ~192 Hz by resampling (pitch + speed together, ~6 semitones; never time-stretch = echo),
+   and drops in the huss.
+- Huss: always Logan's clip `roblox/assets/audio/huss.wav` (one "Huss Huss Huss", background music removed). Never re-make it.
+  In lines.json write a line starting with "Huss".
+- Flow: ~0.22 s between sentences, ~0.14 s before the huss, ~0.18 s after it.
+- Fallback if ElevenLabs is unavailable: free Kokoro `am_adam` via `tools/voice.py` (same pitch-up, pitch-locked). Tell Logan.
+- No music in voice tests. In finished videos: light sound effects only, no beeping, one fixed volume level (tools/mix.py).
 Burn word-level captions timed to the voice.
 
 ## Brand look

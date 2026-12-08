@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # One command, start to finish:  tools/make_reel.sh EPISODE
 # Needs: web/episodes/EPISODE.js, sound/scores/EPISODE.js, renders/EPISODE/lines.json (the script)
+# Optional: renders/EPISODE/take.mp3 = one ElevenLabs Adam take of the script -> used instead of the free voice
 set -e
 EP="$1"; ROOT="$(cd "$(dirname "$0")/.." && pwd)"; R="$ROOT/renders/$EP"; mkdir -p "$R"
 cd "$ROOT"
 [ -f web/assets/character.glb ] || python3 blender/build_assets.py web/assets                 # 1. Blender models
-python3 tools/voice.py "$HOME/tts" "$R/lines.json" "$R/vo"                                     # 2. Adam's voice
+if [ -f "$R/take.mp3" ]; then python3 tools/voice_eleven.py "$R/take.mp3" "$R/lines.json" "$R/vo"   # 2a. ElevenLabs Adam take, pitched up
+else python3 tools/voice.py "$HOME/tts" "$R/lines.json" "$R/vo"; fi                                # 2b. free Kokoro Adam
 DUR=$(python3 -c "import json,re;s=open('web/episodes/$EP.js').read();m=re.search(r'duration:\s*([0-9.]+)',s);print(m.group(1) if m else json.load(open('$R/vo.json'))['total'])")
 python3 tools/render_episode.py "$EP" "$R/$EP.mp4" --vo "$R/vo.json"                          # 3. three.js animation
 python3 tools/mix.py "$EP" "$R/vo.json" "$R/mix.wav" --duration "$DUR"                          # 4. sound effects under the voice

@@ -15,6 +15,7 @@ SR = 24000
 SEMITONES = 7
 TEMPO = 1.12
 R = 2 ** (SEMITONES / 12)
+TARGET_F0 = 192.0   # Hz after the pitch-up: matches the approved reference
 HUSS = os.path.join(os.path.dirname(__file__), "..", "assets", "audio", "huss.wav")
 
 def fade(x, i=0.004, o=0.02):
@@ -24,10 +25,19 @@ def fade(x, i=0.004, o=0.02):
 
 def main(md, lines_path, out):
     k = Kokoro(f"{md}/kokoro-v1.0.onnx", f"{md}/voices-v1.0.bin")
-    def say(text):
-        a, _ = k.create(text, voice="am_adam", speed=TEMPO / R, lang="en-us")
+    def raw(text, r):
+        a, _ = k.create(text, voice="am_adam", speed=TEMPO / r, lang="en-us")
         a, _ = librosa.effects.trim(a, top_db=35)
-        return librosa.resample(a, orig_sr=SR * R, target_sr=SR, res_type="soxr_vhq")
+        return a
+    def say(text):
+        # pitch lock: every line lands on the same voice pitch (Adam drifts lower on emphatic lines, higher on short ones)
+        r = R
+        for _ in range(3):
+            a = raw(text, r); out = librosa.resample(a, orig_sr=SR * r, target_sr=SR, res_type="soxr_vhq")
+            f, _, _ = librosa.pyin(out, fmin=120, fmax=400, sr=SR, frame_length=1024); got = float(np.nanmedian(f))
+            if abs(12 * np.log2(TARGET_F0 / got)) < 0.25: break
+            r = float(np.clip(r * TARGET_F0 / got, R * 2 ** (-2.5 / 12), R * 2 ** (2.5 / 12)))
+        return out
     lines = json.load(open(lines_path))
     clips = []
     for text, _speed, gap in lines:
