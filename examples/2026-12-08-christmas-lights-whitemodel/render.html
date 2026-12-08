@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>White Model render</title>
+<style>
+@font-face{font-family:'IBM Plex Mono';font-weight:600;src:url('node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;src:url('node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;src:url('node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:800;src:url('node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2') format('woff2')}
+html,body{margin:0;background:#000}canvas{display:block;width:1080px;height:1920px}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three';
+window.THREE = THREE;
+const load = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+await load('lib/stage.js'); await load('lib/sound.js'); await load('styles/staples.js');
+const samples = +(new URLSearchParams(location.search).get('samples') || 16);
+const S = await K.run(document.getElementById('c'), window.MY_STYLE, { samples, width: 1080, height: 1920 });
+window.S = S; window.DURATION = S.duration;
+window.seek = (t, n) => S.seek(t, n);
+window.grab = (t, n) => { S.seek(t, n); return document.getElementById('c').toDataURL('image/jpeg', 0.92); };
+window.ready = true;
+</script></body></html>

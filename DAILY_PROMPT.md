@@ -54,3 +54,8 @@ approve from there, so keep every message short.
   `python3 tools/render3d.py FOLDER reel3d.html OUT.json OUT [--frames ...]` (WebGL via
   swiftshader; full render ~6 min). Keep bloom low (strength ~0.6, threshold ~0.82) and the
   wide camera ~30 units back so the whole house fits.
+- White Model style (approved Dec 8): examples/2026-12-08-christmas-lights-whitemodel/. Setup in the
+  render folder: `npm install three@0.187.0 @fontsource/inter @fontsource/ibm-plex-mono`, copy assets/logo.png.
+  Stills: tools/wm_stills.py; frames: tools/wm_frames.py (resumable, ~3.4 s/frame at 2 samples, ~45 min per
+  25 s reel, run in background and poll); sound: tools/wm_sound.py then mix with the voice at -15 LUFS.
+  Storyboard (5 panels at 16 samples) before the full render.
