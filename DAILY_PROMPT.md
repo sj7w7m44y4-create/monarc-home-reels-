@@ -24,6 +24,8 @@ approve from there, so keep every message short.
    shapes, text inside the safe zone (y 230–1440, right 230 px clear), end card with
    "Monarc Home · Free roof inspection · monarchome.com". No real people, no other
    companies' logos or footage, no music (Logan adds trending audio if he wants).
+   Voiceover: Kokoro voice am_adam (install steps in content/voice.md), with bold
+   captions timed to the voice, a few words at a time.
    Watch your own render: grab 4 frames and check text is readable and nothing is cut off.
 6. Write the caption per GAMEPLAN.md: hook in the first 125 characters, "Vancouver, WA" early,
    3–5 hashtags, one ask, never the word "financing".

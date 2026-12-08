@@ -27,6 +27,13 @@ before or heard horror stories. They want to feel smart, not sold to.
 - Website: monarchome.com · Phone on screen: (360) 409-3167 (confirm with Logan before
   switching to the GoHighLevel number).
 
+## Voiceover
+AI voice: Kokoro, voice `am_adam`, speed ~1.05 (Logan picked it, Dec 8 2026).
+Install each session: `pip install --break-system-packages kokoro-onnx soundfile`, then
+download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from
+https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/
+Burn word-level captions timed to the voice.
+
 ## Brand look
 Black and white, script logo, white on black. One accent color allowed for emphasis
 (warm yellow #F5C542 reads well on black). Bold sans for on-screen text.
