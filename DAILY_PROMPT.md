@@ -59,3 +59,7 @@ approve from there, so keep every message short.
   Stills: tools/wm_stills.py; frames: tools/wm_frames.py (resumable, ~3.4 s/frame at 2 samples, ~45 min per
   25 s reel, run in background and poll); sound: tools/wm_sound.py then mix with the voice at -15 LUFS.
   Storyboard (5 panels at 16 samples) before the full render.
+- "In this town" viral format (blocky 3D, deadpan Adam, Huss montage): examples/2026-12-08-in-this-town/.
+  Voice: tools/voice_town.py MODEL_DIR lines.json OUT (lines = [text, speed, gap after]). Render with
+  tools/render3d.py (town.html in the three.js folder with logo.png; ~4 min). Sound score in sound/index.html,
+  render with tools/town_sound.py, mix at -14 LUFS.

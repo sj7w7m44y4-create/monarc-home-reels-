@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>In this town</title>
+<style>
+html,body{margin:0;padding:0;background:#000;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}#ov{position:absolute;left:0;top:0}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.min.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<svg id="ov" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  <g id="caps"></g>
+  <g id="end" opacity="0">
+    <rect width="1080" height="1920" fill="#000"/>
+    <image href="logo.png" x="-45" y="380" width="1000" height="667"/>
+    <text x="455" y="1080" text-anchor="middle" font-family="Anton" font-size="92" fill="#F5C542">FREE ROOF INSPECTION</text>
+    <text x="455" y="1170" text-anchor="middle" font-family="Archivo Black" font-size="54" fill="#fff">link in bio</text>
+    <text x="455" y="1245" text-anchor="middle" font-family="Archivo Black" font-size="36" fill="#9a9aa5">Owner-operated · Vancouver, WA</text>
+  </g>
+</svg>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+
+const W=1080,H=1920,VO=window.VO,DUR=VO.total;
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H);renderer.setPixelRatio(1);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.insertBefore(renderer.domElement,document.getElementById('ov'));
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(40,W/H,.1,400);
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(W/2,H/2),.45,.4,.85);composer.addPass(bloom);composer.addPass(new OutputPass());
+
+let seed=5;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,f)=>a+(b-a)*f;
+const lerpV=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f);
+const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o));
+const boxM=(w,h,d,m,p=[0,0,0],parent=scene)=>{const g=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);g.position.set(...p);g.castShadow=g.receiveShadow=true;parent.add(g);return g;};
+
+/* sky + lights */
+const skyCv=document.createElement('canvas');skyCv.width=4;skyCv.height=256;const skyCtx=skyCv.getContext('2d');
+const skyTex=new THREE.CanvasTexture(skyCv);skyTex.colorSpace=THREE.SRGBColorSpace;scene.background=skyTex;
+function setSky(top,mid,bot){const g=skyCtx.createLinearGradient(0,0,0,256);g.addColorStop(0,top);g.addColorStop(.6,mid);g.addColorStop(1,bot);skyCtx.fillStyle=g;skyCtx.fillRect(0,0,4,256);skyTex.needsUpdate=true;}
+const hemi=new THREE.HemisphereLight(0xcfe6ff,0x5a7a3a,1.3);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff1d6,2.6);sun.position.set(-30,45,35);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:1,far:150});sun.shadow.bias=-.0005;scene.add(sun);scene.add(sun.target);
+scene.fog=new THREE.Fog(0xbfe3ff,60,160);
+
+/* ground, street */
+boxM(400,1,200,mat(0x6dbb4a),[0,-.5,0]);
+boxM(400,.05,8,mat(0x4a4d55,{roughness:.6}),[0,.02,14]);
+for(let x=-190;x<200;x+=6)boxM(2.6,.06,.3,mat(0xf2f2f2),[x,.05,14]);
+boxM(400,.15,2.2,mat(0xcfcac0),[0,.08,9]);
+/* blocky trees */
+function tree(x,z,s=1){boxM(.6*s,3*s,.6*s,mat(0x7a4f2a),[x,1.5*s,z]);boxM(3*s,2.2*s,3*s,mat(0x3f9a3a),[x,3.6*s,z]);boxM(2*s,1.4*s,2*s,mat(0x4fae45),[x,5.2*s,z]);}
+[[-13,3],[13.5,2.5],[-31,2],[31,3],[22,-8],[-22,-9],[4.8,-10]].forEach(([x,z])=>tree(x,z,1+rnd()*.3));
+/* clouds */
+const clouds=[];for(let i=0;i<9;i++){const g=new THREE.Group();const n=3+Math.floor(rnd()*3);for(let k=0;k<n;k++)boxM(4+rnd()*4,2+rnd()*1.5,3+rnd()*2,mat(0xffffff,{roughness:1}),[k*3-n*1.5,rnd()*1.2,rnd()*2],g);g.position.set(-80+i*20,32+rnd()*8,-60-rnd()*30);g.traverse(o=>{o.castShadow=false;});scene.add(g);clouds.push(g);}
+
+/* face textures */
+function faceTex(kind,skin='#f1c27d'){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle=skin;x.fillRect(0,0,128,128);x.fillStyle='#1a1a1a';
+  if(kind==='smug'){x.fillRect(30,46,22,6);x.fillRect(76,46,22,6);x.fillRect(32,52,14,8);x.fillRect(78,52,14,8);x.beginPath();x.moveTo(44,92);x.quadraticCurveTo(70,100,90,86);x.lineWidth=6;x.strokeStyle='#1a1a1a';x.stroke();}
+  else if(kind==='shock'){x.fillRect(34,40,16,18);x.fillRect(78,40,16,18);x.beginPath();x.ellipse(64,92,12,15,0,0,7);x.fill();x.fillRect(30,28,22,5);x.fillRect(76,28,22,5);}
+  else if(kind==='happy'){x.fillRect(36,44,14,16);x.fillRect(78,44,14,16);x.beginPath();x.arc(64,80,22,0.15*Math.PI,.85*Math.PI);x.lineWidth=7;x.strokeStyle='#1a1a1a';x.stroke();}
+  else if(kind==='sad'){x.fillRect(36,48,14,14);x.fillRect(78,48,14,14);x.beginPath();x.arc(64,104,18,1.2*Math.PI,1.8*Math.PI);x.lineWidth=6;x.strokeStyle='#1a1a1a';x.stroke();x.save();x.translate(30,38);x.rotate(-.35);x.fillRect(0,0,22,5);x.restore();x.save();x.translate(80,30);x.rotate(.35);x.fillRect(0,0,22,5);x.restore();}
+  else{x.fillRect(36,46,14,14);x.fillRect(78,46,14,14);x.fillRect(48,90,32,6);}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.magFilter=THREE.NearestFilter;return t;}
+const FACES={};['neutral','smug','shock','happy','sad'].forEach(k=>FACES[k]=faceTex(k));
+
+/* blocky character */
+function character(shirt,pants,hat){
+  const g=new THREE.Group();scene.add(g);
+  const skin=mat(0xf1c27d),shirtM=mat(shirt),pantsM=mat(pants);
+  const legL=new THREE.Group(),legR=new THREE.Group();legL.position.set(-.2,.9,0);legR.position.set(.2,.9,0);g.add(legL,legR);
+  boxM(.38,.9,.4,pantsM,[0,-.45,0],legL);boxM(.38,.9,.4,pantsM,[0,-.45,0],legR);
+  boxM(.8,.85,.45,shirtM,[0,1.33,0],g);
+  const armL=new THREE.Group(),armR=new THREE.Group();armL.position.set(-.56,1.68,0);armR.position.set(.56,1.68,0);g.add(armL,armR);
+  boxM(.3,.82,.32,shirtM,[0,-.36,0],armL);boxM(.3,.82,.32,shirtM,[0,-.36,0],armR);
+  boxM(.28,.16,.3,skin,[0,-.84,0],armL);boxM(.28,.16,.3,skin,[0,-.84,0],armR);
+  const headG=new THREE.Group();headG.position.set(0,1.76,0);g.add(headG);
+  const faceM=new THREE.MeshStandardMaterial({map:FACES.neutral,roughness:.7});
+  const head=new THREE.Mesh(new THREE.BoxGeometry(.62,.62,.62),[skin,skin,skin,skin,faceM,skin]);head.position.y=.33;head.castShadow=true;headG.add(head);
+  if(hat==='cap'){boxM(.66,.2,.66,mat(0x111111),[0,.7,0],headG);boxM(.5,.06,.3,mat(0x111111),[0,.62,.42],headG);}
+  else if(hat==='hair'){boxM(.66,.16,.66,mat(0x5a3a1e),[0,.7,0],headG);}
+  else if(hat==='beanie'){boxM(.66,.24,.66,mat(0xc8102e),[0,.72,0],headG);}
+  return {g,armL,armR,legL,legR,headG,faceM,setFace:k=>{faceM.map=FACES[k];faceM.needsUpdate=true;},
+    pose(p={}){armL.rotation.set(p.al||0,0,p.alz||0);armR.rotation.set(p.ar||0,0,p.arz||0);legL.rotation.x=p.ll||0;legR.rotation.x=p.lr||0;headG.rotation.set(p.hx||0,p.hy||0,0);}};
+}
+const stapleGun=()=>{const g=new THREE.Group();boxM(.18,.22,.5,mat(0xd62828),[0,0,0],g);boxM(.12,.3,.14,mat(0x222222),[0,-.2,-.12],g);return g;};
+
+/* houses */
+const BULB=[0xff3b3b,0x3bff6a,0x3b8bff,0xffd23b,0xff3bd2];
+function house(x,wall,roofC,lightsOn=true){
+  const g=new THREE.Group();g.position.set(x,0,0);scene.add(g);
+  boxM(7,4,6,mat(wall),[0,2,0],g);
+  boxM(7.2,.25,6.2,mat(0xffffff),[0,4.05,0],g);
+  const sh=new THREE.Shape();sh.moveTo(-3.6,0);sh.lineTo(3.6,0);sh.lineTo(0,2.8);sh.lineTo(-3.6,0);
+  const roofCv=document.createElement('canvas');roofCv.width=256;roofCv.height=256;const rc=roofCv.getContext('2d');rc.fillStyle=roofC;rc.fillRect(0,0,256,256);rc.fillStyle='rgba(0,0,0,.25)';for(let y=0;y<256;y+=32){rc.fillRect(0,y,256,4);for(let xx=(y/32%2)*24;xx<256;xx+=48)rc.fillRect(xx,y,4,32);}
+  const rt=new THREE.CanvasTexture(roofCv);rt.colorSpace=THREE.SRGBColorSpace;rt.wrapS=rt.wrapT=THREE.RepeatWrapping;rt.repeat.set(2,1);rt.magFilter=THREE.NearestFilter;
+  const rm=new THREE.MeshStandardMaterial({map:rt,roughness:.85});
+  const L=Math.hypot(3.6,2.8),ang=Math.atan2(2.8,3.6);
+  [1,-1].forEach(s=>{const sl=boxM(8,.3,L+.5,rm,[0,4.2+1.4,s*1.8],g);sl.rotation.x=s*ang;});
+  boxM(8.1,.35,.5,mat(0x777777),[0,4.2+2.85,0],g);
+  [-1,1].forEach(s=>{const gab=new THREE.Mesh(new THREE.ShapeGeometry(sh),mat(wall));gab.position.set(s*3.5,4.15,0);gab.rotation.y=s*Math.PI/2;gab.castShadow=true;g.add(gab);});
+  boxM(1.2,2.2,.2,mat(0x7a3b1e),[0,1.1,3.05],g);
+  [-2.2,2.2].forEach(wx=>{boxM(1.4,1.2,.15,mat(0xbfe6ff,{emissive:0x223344,roughness:.2}),[wx,2.3,3.05],g);boxM(1.6,.15,.2,mat(0xffffff),[wx,1.62,3.1],g);});
+  const eaveZ=3.75,eaveY=4.0;
+  const bulbs=[];for(let i=0;i<17;i++){const bx=-3.9+i*.4875;const c=BULB[i%5];const m=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),new THREE.MeshStandardMaterial({color:0,emissive:c,emissiveIntensity:lightsOn?2.2:.2}));m.scale.y=1.4;m.position.set(bx,eaveY-.25,eaveZ+.05);g.add(m);bulbs.push(m);}
+  boxM(8,.12,.25,mat(0xe8e8e8),[0,eaveY+.02,eaveZ-.05],g); // gutter
+  return {g,bulbs,eaveY,eaveZ};
+}
+const HOUSES=[[-18,0xf4a6a6,'#5b4636'],[-9,0xa6d8f4,'#4a4a52'],[0,0xf5f1e8,'#2b2b30'],[9,0xc9f4a6,'#6b3a2a'],[18,0xf4e3a6,'#3f4a5a'],[27,0xd8b6f4,'#4a4a52'],[-27,0xf4c9a6,'#5b4636']];
+const houses=HOUSES.map(([x,w,r])=>house(x,w,r));
+const myHouse=houses[2];
+
+/* ladders + neighbors stapling */
+function ladder(x,z,h=4.4,parent=scene){const g=new THREE.Group();g.position.set(x,0,z);parent.add(g);const m=mat(0xd9a441);
+  [-.35,.35].forEach(s=>boxM(.1,h,.12,m,[s,h/2,0],g));for(let y=.4;y<h;y+=.5)boxM(.7,.07,.1,m,[0,y,0],g);g.rotation.x=-.18;return g;}
+const neighbors=[];
+[[-18,0x2a9df4,0x30353d,'hair'],[-9,0xf4762a,0x2b3a6b,'beanie'],[9,0x8a2af4,0x30353d,'hair'],[18,0x2af48a,0x6b4a2b,'beanie'],[27,0xf42a6b,0x30353d,'hair'],[-27,0x2af4e0,0x2b3a6b,'hair']].forEach(([x,s,p,h],i)=>{
+  ladder(x+1.2,5.0);const c=character(s,p,h);c.g.position.set(x+1.2,1.55,5.35);c.g.rotation.y=Math.PI;const gun=stapleGun();c.armR.add(gun);gun.position.set(0,-.95,.15);gun.rotation.x=Math.PI/2;
+  neighbors.push({c,ph:i*.37});});
+/* Logan */
+const logan=character(0x111111,0x2e3e5e,'cap');
+const mug=new THREE.Group();boxM(.22,.26,.22,mat(0xffffff),[0,0,0],mug);boxM(.06,.14,.12,mat(0xffffff),[.15,0,0],mug);
+const clipGun=new THREE.Group();boxM(.22,.14,.1,mat(0xf5f5f5),[0,0,0],clipGun);
+const flash=new THREE.Group();boxM(.12,.12,.4,mat(0x222222),[0,0,0],flash);
+const beamM=new THREE.MeshBasicMaterial({color:0xfff2b0,transparent:true,opacity:.09,depthWrite:false});
+const beam=new THREE.Mesh(new THREE.ConeGeometry(.45,3,24,1,true),beamM);beam.rotation.x=Math.PI/2;beam.position.z=2.2;flash.add(beam);
+const spot=new THREE.SpotLight(0xfff2b0,30,12,.35,.5,1.5);flash.add(spot);spot.position.set(0,0,.2);spot.target.position.set(0,0,4);flash.add(spot.target);
+const myLadder=ladder(1.6,5.0);
+/* leaves in gutter */
+const leaves=[];for(let i=0;i<14;i++){const m=boxM(.2,.08,.2,mat([0xc0782a,0x9a5a1e,0x6b8a2a][i%3]),[0,0,0]);m.visible=false;leaves.push({m,vx:(rnd()-.5)*3,vy:2+rnd()*2.5,vz:1+rnd()*1.5,rx:rnd()*6});}
+
+/* rain */
+const RN=1800;const rainPos=new Float32Array(RN*6);const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPos,3));
+const rainMat=new THREE.LineBasicMaterial({color:0xaac4e8,transparent:true,opacity:.6});const rain=new THREE.LineSegments(rainGeo,rainMat);rain.frustumCulled=false;scene.add(rain);
+const drops=[];for(let i=0;i<RN;i++)drops.push({x:(rnd()-.5)*70,z:(rnd()-.3)*40,sp:30+rnd()*15,ph:rnd()*40});
+
+/* attic sets (far away): flooded neighbor attic, dry Logan attic */
+function attic(cx,wood){const g=new THREE.Group();g.position.set(cx,0,0);scene.add(g);
+  const sh=new THREE.Shape();sh.moveTo(-5,0);sh.lineTo(5,0);sh.lineTo(0,4.2);sh.lineTo(-5,0);
+  const back=new THREE.Mesh(new THREE.ShapeGeometry(sh),mat(wood,{side:THREE.DoubleSide}));back.position.z=-4;back.receiveShadow=true;g.add(back);
+  const Lr=Math.hypot(5,4.2),a=Math.atan2(4.2,5);
+  [1,-1].forEach(s=>{const r=boxM(.2,Lr,9,mat(wood),[s*2.5,2.1,0],g);r.rotation.z=s*(Math.PI/2-a);});
+  for(let z=-3.5;z<4;z+=1.4)[1,-1].forEach(s=>{const r=boxM(.25,Lr,.25,mat(0x8a5a2b),[s*2.4,2.05,z],g);r.rotation.z=s*(Math.PI/2-a);});
+  boxM(10,.2,9,mat(0x9a6a3a),[0,0,0],g);
+  return g;}
+const A1=attic(200,0xb07a45), A2=attic(300,0xb07a45);
+const water=new THREE.Mesh(new THREE.BoxGeometry(9.6,1,8.6),new THREE.MeshStandardMaterial({color:0x2f8ce0,transparent:true,opacity:.82,roughness:.1,metalness:.1,emissive:0x0a2a50}));water.position.set(200,.5,0);scene.add(water);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(.65,.25,12,24),mat(0xff7a00));ring.rotation.x=Math.PI/2;scene.add(ring);
+const floater=character(0xf4762a,0x2b3a6b,'beanie');floater.setFace('sad');
+const duck=new THREE.Group();boxM(.6,.45,.8,mat(0xffd400),[0,0,0],duck);boxM(.4,.4,.4,mat(0xffd400),[0,.38,.28],duck);boxM(.2,.08,.2,mat(0xff7a00),[0,.35,.55],duck);scene.add(duck);
+const bucket=new THREE.Group();boxM(.5,.55,.5,mat(0x9aa0a8),[0,0,0],bucket);scene.add(bucket);
+// insulation in dry attic
+for(let i=0;i<10;i++)boxM(.9,.35,1.3,mat(0xf7a8c4,{roughness:1}),[300-4+i*.9,.3,-1+((i%2)*.6)],scene);
+// stapled lights visible inside flooded attic ceiling (drip points)
+const atticDrips=[];for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),mat(0x6fb6ff,{emissive:0x1a4a8a}));m.scale.y=1.6;scene.add(m);atticDrips.push({m,x:200-2.6+i*1.3,ph:rnd()});}
+
+/* walkers at sunrise */
+const walkers=[0x2a9df4,0x8a2af4].map((c,i)=>{const w=character(c,0x30353d,i?'beanie':'hair');w.setFace('sad');const b=new THREE.Group();boxM(.5,.55,.5,mat(0x9aa0a8),[0,0,0],b);boxM(.42,.1,.42,mat(0x3f8fe0),[0,.25,0],b);w.armR.add(b);b.position.set(0,-1.05,0);return w;});
+
+/* captions */
+const NS='http://www.w3.org/2000/svg';const caps=document.getElementById('caps');
+const words=[];VO.lines.forEach(L=>{const ws=L.text.split(' ');const wt=ws.map(w=>w.length+1.5);const tot=wt.reduce((a,b)=>a+b,0);let t=L.start;ws.forEach((w,i)=>{const d=(L.end-L.start)*wt[i]/tot;words.push({w,s:t,e:t+d,line:L.text});t+=d;});});
+// group into 2-word chunks for the long lines, single words for the punchlines
+const chunks=[];{let cur=[];words.forEach((w,i)=>{cur.push(w);const nx=words[i+1];const long=w.line.length>14;if(!long||cur.length===2||!nx||nx.line!==w.line||/[.,]$/.test(w.w)){chunks.push(cur);cur=[];}});}
+function drawCaps(t){caps.innerHTML='';if(t>15.35)return;const ch=chunks.find((c,i)=>t>=c[0].s-.03&&t<(chunks[i+1]?Math.min(chunks[i+1][0].s-.03,c[c.length-1].e+.45):c[c.length-1].e+.4));if(!ch)return;
+  const huss=/huss/i.test(ch[0].w);const k=clamp((t-ch[0].s+.03)/.12);const sc=.7+.3*(1-Math.pow(1-k,3))+(huss?.15:0);
+  const shake=huss?Math.sin(t*90)*6:0;
+  const g=document.createElementNS(NS,'g');g.setAttribute('transform',`translate(${455+shake} 1290) scale(${sc})`);caps.appendChild(g);
+  const tx=document.createElementNS(NS,'text');tx.setAttribute('x',0);tx.setAttribute('y',0);tx.setAttribute('text-anchor','middle');tx.setAttribute('font-family','Archivo Black');tx.setAttribute('font-size',huss?150:104);
+  tx.setAttribute('stroke','#000');tx.setAttribute('stroke-width',huss?20:16);tx.setAttribute('paint-order','stroke');tx.setAttribute('stroke-linejoin','round');
+  ch.forEach((w,i)=>{const sp=document.createElementNS(NS,'tspan');if(i)sp.setAttribute('x',0),sp.setAttribute('dy',112);sp.textContent=w.w.replace(/\.\.\.$/,'…');sp.setAttribute('fill',huss?'#F5C542':(t>=w.s&&t<w.e+.05?'#F5C542':'#ffffff'));tx.appendChild(sp);});
+  g.appendChild(tx);}
+
+/* shots */
+const VL=VO.lines;const S=i=>VL[i].start,E=i=>VL[i].end;
+const SH=[
+ {name:'street', a:0, b:2.15},
+ {name:'stapler', a:2.15, b:S(1)-.12},
+ {name:'logan', a:S(1)-.12, b:S(2)-.08},
+ {name:'loganclose', a:S(2)-.08, b:S(3)-.08},
+ {name:'clip', a:S(3)-.08, b:S(4)-.08},
+ {name:'gutter', a:S(4)-.08, b:S(5)-.08},
+ {name:'atticdry', a:S(5)-.08, b:S(6)-.1},
+ {name:'storm', a:S(6)-.1, b:S(7)-.12},
+ {name:'flood', a:S(7)-.12, b:S(8)-.1},
+ {name:'sunrise', a:S(8)-.1, b:15.35},
+ {name:'end', a:15.35, b:DUR+1},
+];
+function look(p,t){camera.position.set(...p);camera.lookAt(...t);}
+function dayLook(){setSky('#3d8fe8','#8fc8ff','#d9f0ff');hemi.color.set(0xcfe6ff);hemi.intensity=1.3;sun.color.set(0xfff1d6);sun.intensity=2.6;sun.position.set(-30,45,35);scene.fog.color.set(0xbfe3ff);renderer.toneMappingExposure=1;}
+
+window.render=function(t){
+  const shot=SH.find(s=>t>=s.a&&t<s.b)||SH[SH.length-1];const lt=t-shot.a,f=clamp(lt/(shot.b-shot.a));
+  dayLook();rain.visible=false;document.getElementById('flash').setAttribute('opacity',0);
+  houses.forEach(h=>h.bulbs.forEach((b,i)=>b.material.emissiveIntensity=1.6+.8*Math.sin(t*6+i)));
+  clouds.forEach((c,i)=>c.position.x=-80+i*20+t*.8);
+  // neighbors stapling (arm punches)
+  neighbors.forEach(n=>{const k=Math.max(0,Math.sin((t+n.ph)*7));n.c.pose({ar:-2.6+.35*k,al:-2.2,ll:0,lr:0});n.c.setFace('happy');n.c.g.visible=true;});
+  // Logan default: standing in front of his house, arms crossed
+  logan.g.visible=true;logan.g.position.set(-.8,0,6.6);logan.g.rotation.set(0,0,0);logan.setFace('neutral');
+  logan.pose({al:-1.35,ar:-1.35,alz:.75,arz:-.75});
+  [mug,clipGun,flash].forEach(o=>{if(o.parent)o.parent.remove(o);});
+  leaves.forEach(l=>l.m.visible=false);floater.g.visible=false;duck.visible=ring.visible=bucket.visible=false;atticDrips.forEach(d=>d.m.visible=false);walkers.forEach(w=>w.g.visible=false);
+  water.visible=false;
+  document.getElementById('end').setAttribute('opacity',0);
+  switch(shot.name){
+    case 'street':{ // drone shot sliding along the street of stapling neighbors
+      look([lerp(-30,-6,ease(f)),11-2*f,26],[lerp(-22,-4,ease(f)),4,0]);break;}
+    case 'stapler':{const n=neighbors[3];const p=n.c.g.position; // close on a neighbor stapling
+      look([p.x+3.6-.8*f,3.6,p.z+6.5-.8*f],[p.x,3.9,p.z-1]);break;}
+    case 'logan':{ // Logan in front of his house, slow push in
+      look([-.8+.4*f,2.6,15-3*ease(f)],[-.8,2.6,6.6]);break;}
+    case 'loganclose':{logan.setFace('smug');logan.pose({al:-1.35,ar:-1.35,alz:.75,arz:-.75,hy:Math.sin(lt*2)*.05});
+      look([-.8,2.45,9.2-.3*f],[-.8,2.3,6.6]);break;}
+    case 'clip':{ // Logan up his ladder snapping on clips
+      logan.g.position.set(1.6,1.55,5.35);logan.g.rotation.y=Math.PI;logan.setFace('neutral');const k=Math.max(0,Math.sin(lt*14));
+      logan.pose({ar:-2.7+.25*k,al:-2.5});logan.armR.add(clipGun);clipGun.position.set(0,-1.0,0);
+      look([1.6+4.2,3.9+.06*Math.sin(lt*40),5.35+3.6-.4*f],[1.4,4.0,4.4]);break;}
+    case 'gutter':{ // scooping leaves out of the gutter
+      logan.g.position.set(-1.6,1.55,5.35);logan.g.rotation.y=Math.PI;const k=clamp(lt/.35);
+      logan.pose({ar:-2.9+1.2*Math.sin(k*Math.PI),al:-2.4});
+      leaves.forEach((l,i)=>{const tt=lt-.12-i*.015;if(tt<0)return;l.m.visible=true;l.m.position.set(-1.6+l.vx*tt*.6,4.1+l.vy*tt-4.9*tt*tt,3.9+l.vz*tt);l.m.rotation.set(l.rx*tt,l.rx*tt*.7,0);});
+      look([-1.6-3,4.6,5.35+3.6-.3*f],[-1.6,4.2,4.0]);break;}
+    case 'atticdry':{ // in his attic with a flashlight
+      setSky('#111','#111','#111');hemi.intensity=.35;sun.intensity=.2;renderer.toneMappingExposure=1.1;
+      logan.g.position.set(300+.8,.1,-.5);logan.g.rotation.y=Math.PI*0.8;logan.setFace('neutral');logan.pose({ar:-1.5,al:-.2,hy:Math.sin(lt*3)*.25});
+      logan.armR.add(flash);flash.position.set(0,-.95,.2);flash.rotation.set(-Math.PI/2+.3,0,0);
+      look([300-1.2,2.4,6.6-.5*f],[300+.3,1.2,-1.2]);break;}
+    case 'storm':{ // January: storm over the street
+      setSky('#1a1f2b','#2c3444','#3c4556');hemi.color.set(0x8090a8);hemi.intensity=.7;sun.intensity=.35;scene.fog.color.set(0x2c3444);renderer.toneMappingExposure=.9;
+      rain.visible=true;neighbors.forEach(n=>n.c.g.visible=false);logan.g.visible=false;
+      const fl=Math.max(0,1-Math.abs(lt-.55)/.12)+Math.max(0,1-Math.abs(lt-.75)/.08)*.6;document.getElementById('flash').setAttribute('opacity',fl*.55);
+      look([lerp(10,2,ease(f)),8,30-4*f],[0,4,0]);break;}
+    case 'flood':{ // a neighbor's attic is a swimming pool
+      setSky('#111','#111','#111');hemi.intensity=.6;sun.intensity=.3;renderer.toneMappingExposure=1.05;
+      logan.g.visible=false;neighbors.forEach(n=>n.c.g.visible=false);
+      water.visible=true;const lvl=1.6+.08*Math.sin(t*2);water.scale.y=lvl;water.position.y=lvl/2;
+      floater.g.visible=ring.visible=duck.visible=true;const bob=Math.sin(t*2.4)*.12;
+      floater.g.position.set(200-.6,lvl-1.15+bob,.6);floater.g.rotation.set(0,.3+Math.sin(t)*.1,Math.sin(t*1.7)*.05);floater.pose({al:-.4,ar:-.4,alz:-.6,arz:.6,ll:-1.2,lr:-1.0});
+      ring.position.set(200-.6,lvl+.05+bob,.6);duck.position.set(200+1.8,lvl+.1+Math.sin(t*2.9)*.1,1.2);duck.rotation.y=Math.sin(t*.8)*.6;
+      atticDrips.forEach(d=>{const ff=(t*1.2+d.ph)%1;d.m.visible=true;d.m.position.set(d.x,3.6-ff*(3.6-lvl),-1.5);});
+      look([200+.6,2.6,8.6-.7*f],[200,1.5,0]);break;}
+    case 'sunrise':{ // next morning: Logan, deadpan with coffee; neighbors carry buckets past
+      setSky('#ffb36b','#ffd7a3','#fff0d9');hemi.color.set(0xffe0c0);hemi.intensity=1.1;sun.color.set(0xffb070);sun.intensity=2.2;sun.position.set(-45,12,30);scene.fog.color.set(0xffd7a3);
+      neighbors.forEach(n=>n.c.g.visible=false);logan.setFace('smug');logan.g.position.set(-.8,0,5.4);logan.pose({al:-.2,ar:-1.9,arz:.35});logan.armR.add(mug);mug.position.set(0,-.95,.2);
+      walkers.forEach((w,i)=>{w.g.visible=true;const x=lerp(-9+i*-2.2,4+i*-2.2,f);w.g.position.set(x,0,8.6+i*.5);w.g.rotation.y=Math.PI/2;const s=Math.sin((t+i)*8)*.5;w.pose({al:s,ar:-.1,ll:s,lr:-s});});
+      look([-.8+.6,2.6,15.5-1.5*ease(f)],[-.8,2.2,6.5]);break;}
+    case 'end':{document.getElementById('end').setAttribute('opacity',clamp(lt/.25));look([-.8,2.5,12],[-.8,2.3,7]);break;}
+  }
+  if(rain.visible){for(let i=0;i<RN;i++){const d=drops[i];const y=30-((d.ph+t*d.sp)%32);const o=i*6;rainPos[o]=d.x+camera.position.x*0+y*.05;rainPos[o+1]=y;rainPos[o+2]=d.z;rainPos[o+3]=d.x+(y+.9)*.05;rainPos[o+4]=y+.9;rainPos[o+5]=d.z;}rainGeo.attributes.position.needsUpdate=true;}
+  composer.render();drawCaps(t);
+};
+await document.fonts.ready;
+await new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src='logo.png';});
+window.render(0);window.ready=true;
+</script>
+</body></html>

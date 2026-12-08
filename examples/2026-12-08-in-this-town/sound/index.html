@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><script src="lib/sound.js"></script></head><body><script>
+(async()=>{
+const D=window.VO.total, L=window.VO.lines;
+const score=(k)=>{
+  // street: staple guns all over town
+  [0.45,0.95,1.5,1.95].forEach((t,i)=>k.play('stamp',t,{gain:.35,pan:-.6+i*.4}));
+  [2.35,2.8,3.25,3.7].forEach(t=>{k.play('stamp',t,{gain:.75});k.play('click',t+.01,{gain:.6,f:2600});});
+  // "Everyone..." beat of silence, then a tiny pop on "except me"
+  k.play('pop',L[2].start,{gain:.35,f:420});
+  // HUSS montage: a hit and a swish on every cut
+  [3,4,5].forEach((i,n)=>{k.play('impact',L[i].start-.05,{gain:.8});k.play('swish',L[i].start-.12,{gain:.6});});
+  k.play('click',L[3].start+.15,{gain:.7,f:1800});k.play('click',L[3].start+.32,{gain:.7,f:2000});
+  k.play('paper',L[4].start+.05,{gain:.7,dur:.4});
+  k.play('click',L[5].start,{gain:.8,f:1200});
+  // January: storm
+  const st=L[6].start-.1;
+  k.bed('rain',st,L[7].start,{gain:1.4});k.play('impact',st+.5,{gain:1.0});k.noise(st+.5,{dur:1.6,color:'brown',filter:'lowpass',f:[[0,600],[1.5,90]],gain:.55,verb:.4});
+  // the flooded attic: slosh and drips
+  const fl=L[7].start-.12, fe=L[8].start-.1;
+  k.noise(fl,{dur:fe-fl,color:'brown',filter:'lowpass',f:420,gain:.22,a:.2,hold:fe-fl-.5,bus:'amb'});
+  for(let t=fl+.2;t<fe;t+=.38)k.play('tock',t,{gain:.3,f:1300+((t*7)%3)*150});
+  [fl+.3,fl+1.1,fl+1.9].forEach(t=>k.tone(t,{f:[[0,300],[.12,900]],dur:.16,gain:.18}));
+  // sunrise: birds, footsteps of the bucket brigade
+  const sr=L[8].start-.1;
+  for(let i=0;i<7;i++)k.play('blip',sr+.15+i*.21,{f:['E7','G7','D7','A7'][i%4],type:'sine',dur:.06,gain:.5,pan:.4});
+  for(let t=sr;t<15.3;t+=.32)k.play('tock',t,{gain:.18,f:260});
+  // logo
+  k.play('success',15.4,{gain:.45,f:'C6'});
+};
+const r=await SOUND.renderOffline(score,D,48000,{voiceover:true});
+const u8=new Uint8Array(r.inter.buffer);let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));
+window.OUT={b64:btoa(s),peak:r.peak,frames:r.frames};window.ready=true;})();
+</script></body></html>
