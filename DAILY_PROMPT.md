@@ -40,3 +40,12 @@ approve from there, so keep every message short.
 10. After posting: mark the calendar line [x] with the date, add a row to content/log.md
     (date, topic, hook formula, score, trial yes/no, media id), push, and tell Logan it's live.
 11. If he corrects the voice or a fact, add the correction to content/voice.md and push.
+
+## Production notes (from reel #1)
+- Reference build: examples/2026-12-08-christmas-lights/ (reel.html animates via render(t);
+  vo.json holds per-line voice timing). Copy it as the starting point and change the scene.
+- tools/voice_lines.py MODEL_DIR script.txt OUT  -> OUT.wav + OUT.json (Kokoro am_adam)
+- tools/render_reel.py page.html OUT.json OUT [--frames t1,t2]  -> preview frames, or
+  OUT.silent.mp4; then mux: ffmpeg -i OUT.silent.mp4 -i OUT.wav -map 0:v -map 1:a -c:v copy -c:a aac -shortest
+- Captions: max ~17 characters per chunk, dark pill behind, current word yellow.
+- Playwright + /usr/bin/google-chrome are already on the machine. Full render ~1 min.
