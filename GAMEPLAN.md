@@ -110,3 +110,15 @@ Lead tracking: ask every new lead "how did you find us?" and tell Claude when on
   the GitHub URL, and posts land PRIVATE until TikTok approves Windsor's app: tell Logan to make it public in the TikTok app.
   If TikTok refuses the URL, send Logan the MP4 to upload himself.
 - Same caption everywhere; "Vancouver, WA" in the first two lines; one ask (free roof inspection / link in bio).
+
+## Every reel, no exceptions (Logan, Dec 8 2026)
+- Say "Clark County" in the voiceover, ideally the first line ("In Clark County, Washington, ..."), and the video opens with the
+  📍 Clark County, WA tag (automatic in the pipeline).
+- End with two voiced lines over the end card (mark the first with "endcard" in lines.json):
+  "Clark County's number one roofer... according to my mom." / "Free roof inspections. Tap my profile."
+  The "#1" claim is ONLY ever made as this joke (no proof of a ranking exists, so never state it straight). Vary the punchline
+  sometimes (e.g. "according to my mom", "my dog agrees") but always keep it obviously a joke.
+- End card (automatic): logo, "Clark County's #1 Roofer*" + "*according to my mom", 360-409-3167 in the script font,
+  FREE ROOF INSPECTION, "Tap my profile to book · monarchome.com".
+- Caption: Clark County, WA in the first line, the free inspection + 360-409-3167 + monarchome.com, and end with a
+  comment question (e.g. "Staples or clips? Be honest 👇") to drive engagement.
