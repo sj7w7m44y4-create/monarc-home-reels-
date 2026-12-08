@@ -2,9 +2,10 @@
 // two or three words at a time, mid-screen, the word being spoken lit yellow, each page popping in.
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Img } from 'remotion';
 import { createTikTokStyleCaptions, type Caption, type TikTokPage } from '@remotion/captions';
 
-export type CaptionedProps = { video: string; captions: Caption[]; durationSec: number; combineMs: number; highlight: string; y: number; centerX: number };
+export type CaptionedProps = { endCardSec?: number; video: string; captions: Caption[]; durationSec: number; combineMs: number; highlight: string; y: number; centerX: number };
 export const captionedSchemaDefaults: CaptionedProps = { video: 'video.mp4', captions: [], durationSec: 1, combineMs: 650, highlight: '#FFE14D', y: 1190, centerX: 455 };
 
 const useFont = () => {
@@ -36,10 +37,27 @@ const Page: React.FC<{ page: TikTokPage; highlight: string; y: number; centerX: 
   );
 };
 
-export const CaptionedVideo: React.FC<CaptionedProps> = ({ video, captions, combineMs, highlight, y, centerX }) => {
+
+const EndCard: React.FC = () => {
+  const frame = useCurrentFrame(); const { fps } = useVideoConfig();
+  const a = interpolate(frame, [0, 6], [0, 1], { extrapolateRight: 'clamp' });
+  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 160 } });
+  const t2 = spring({ frame: frame - 8, fps, config: { damping: 14, stiffness: 160 } });
+  return (
+    <AbsoluteFill style={{ backgroundColor: 'black', opacity: a, alignItems: 'center', justifyContent: 'center', fontFamily: 'Montserrat' }}>
+      <Img src={staticFile('logo.png')} style={{ width: 980, transform: `scale(${interpolate(pop, [0, 1], [0.85, 1])})`, marginTop: -160 }} />
+      <div style={{ marginTop: 10, transform: `translateY(${(1 - t2) * 40}px)`, opacity: t2, textAlign: 'center' }}>
+        <div style={{ fontWeight: 900, fontSize: 74, color: '#F5C542', textTransform: 'uppercase', letterSpacing: 2 }}>Free roof inspection</div>
+        <div style={{ fontWeight: 700, fontSize: 56, color: 'white', marginTop: 18, letterSpacing: 1 }}>monarchome.com</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const CaptionedVideo: React.FC<CaptionedProps> = ({ video, captions, combineMs, highlight, y, centerX, endCardSec }) => {
   useFont();
   const { fps } = useVideoConfig();
-  const { pages } = createTikTokStyleCaptions({ captions, combineTokensWithinMilliseconds: combineMs });
+  const { pages } = createTikTokStyleCaptions({ captions, combineTokensWithinMilliseconds: combineMs, breakOnSilenceAfterMilliseconds: 100 });
   return (
     <AbsoluteFill style={{ backgroundColor: 'black' }}>
       <OffthreadVideo src={staticFile(video)} />
@@ -54,6 +72,7 @@ export const CaptionedVideo: React.FC<CaptionedProps> = ({ video, captions, comb
           </Sequence>
         );
       })}
+      {endCardSec ? <Sequence from={Math.round(endCardSec * fps)} layout="none"><EndCard /></Sequence> : null}
     </AbsoluteFill>
   );
 };
