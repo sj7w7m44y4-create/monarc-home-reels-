@@ -31,11 +31,12 @@ before or heard horror stories. They want to feel smart, not sold to.
 Reference: `roblox/assets/audio/reference-final-voice.mp3`. Match it every time.
 - Voice: Kokoro `am_adam`, raised 7 semitones with the formants (Roblox/chipmunk sound), tempo 1.12.
   Never time-stretch the voice (it causes echo); `roblox/tools/voice.py` does it the right way.
-- Huss: always Logan's own clip `roblox/assets/audio/huss.wav` (one "Huss Huss Huss"). In lines.json write a line
+- Huss: always Logan's own clip `roblox/assets/audio/huss.wav` (one "Huss Huss Huss", background music removed). In lines.json write a line
   starting with "Huss" and voice.py drops the clip in, matched to the voice's loudness. Never synthesize a huss.
 - Flow: ~0.22 s between sentences, ~0.14 s before the huss, ~0.18 s after it. Tiny fades on every cut.
 - No ElevenLabs needed. Model files: `kokoro-v1.0.onnx` and `voices-v1.0.bin` from
   github.com/thewh1teagle/kokoro-onnx releases (model-files-v1.0), in `$HOME/tts` (tools/setup.sh does this).
+No music or sound effects in voice tests; music/SFX only get added when the full video is made.
 Burn word-level captions timed to the voice.
 
 ## Brand look
