@@ -1,0 +1,7 @@
+web/node_modules/
+web/package-lock.json
+renders/
+*.tmp.mp4
+captions/node_modules/
+captions/package-lock.json
+captions/public/video.mp4

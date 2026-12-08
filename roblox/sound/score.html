@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><script src="lib/sound.js"></script></head><body><script type="module">
+// score.html?ep=NAME runs scores/NAME.js (default export: (k, VO) => schedule sounds) offline and returns stereo PCM
+const ep = new URLSearchParams(location.search).get('ep');
+const { default: score, duration } = await import(`./scores/${ep}.js`);
+const D = duration || window.VO.total;
+const r = await SOUND.renderOffline((k) => score(k, window.VO), D, 48000, { voiceover: true });
+const u8 = new Uint8Array(r.inter.buffer); let s = ''; for (let i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768));
+window.OUT = { b64: btoa(s), peak: r.peak }; window.ready = true;
+</script></body></html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Monarc render</title>
+<style>html,body{margin:0;padding:0;background:#000;width:1080px;height:1920px;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.min.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// render.html?ep=NAME loads episodes/NAME.js. The episode default-exports { duration, async setup(stage, vo) -> update(t) }.
+import { createStage } from './engine.js';
+const ep = new URLSearchParams(location.search).get('ep') || 'demo';
+const mod = await import(`./episodes/${ep}.js`);
+const stage = await createStage();
+const update = await mod.default.setup(stage, window.VO || null);
+window.DURATION = mod.default.duration || (window.VO && window.VO.total) || 6;
+window.render = (t) => { update(t); stage.frame(t); };
+window.render(0);
+window.ready = true;
+</script></body></html>
