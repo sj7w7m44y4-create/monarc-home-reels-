@@ -37,12 +37,13 @@ def split_lines(y, texts):
     if n >= k:
         order = sorted(range(n - 1), key=lambda i: -gaps[i])
         top = sorted(order[:k - 1]); rest = [gaps[i] for i in order[k - 1:]]
-        if k == 1 or (min(gaps[i] for i in top) > 0.85 and (not rest or min(gaps[i] for i in top) > 1.3 * max(rest))):
-            out, a0 = [], 0
-            for c in top + [n - 1]:
-                a, b = segs[a0][0], segs[c][1]; a0 = c + 1
-                out.append(y[max(0, a - int(0.03 * SR)): b + int(0.06 * SR)])
-            return out
+        # cut at the k-1 longest pauses, then sanity-check each line's length against its share of the script
+        cut_lines, a0 = [], 0
+        for c in top + [n - 1]: cut_lines.append((a0, c)); a0 = c + 1
+        durs = [sum(segs[j][1] - segs[j][0] for j in range(a, b + 1)) for a, b in cut_lines]
+        chars = [len(t) for t in texts]; ratio = [(d / sum(durs)) / (c / sum(chars)) for d, c in zip(durs, chars)]
+        if k == 1 or all(0.55 < r < 1.8 for r in ratio):
+            return [y[max(0, segs[a][0] - int(0.03 * SR)): segs[b][1] + int(0.06 * SR)] for a, b in cut_lines]
         print("note: line pauses not clear, matching by length", file=sys.stderr)
     # each script line becomes 1..(sentences + commas + 1) of the take's phrases; pick the split whose phrase
     # durations best match each line's share of the characters

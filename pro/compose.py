@@ -13,9 +13,10 @@ W, H, FPS, SR = 1080, 1920, 30, 48000
 HERE = os.path.dirname(os.path.abspath(__file__))
 MONT = os.path.join(HERE, "..", "roblox", "captions", "public", "Montserrat.ttf")
 LOGO = os.path.join(HERE, "..", "assets", "logo.png")
-def font(size, var="Black"):
-    f = ImageFont.truetype(MONT, size); f.set_variation_by_name(var); return f
-F_TITLE, F_SUB, F_LABEL, F_SMALL = font(84), font(50, "Bold"), font(48), font(40, "Bold")
+FD = os.path.join(HERE, "fonts")
+def font(name, size): return ImageFont.truetype(os.path.join(FD, name), size)
+# Monarc Pro type: Oswald (condensed, strong) for titles/labels, Inter for subtitles
+F_TITLE, F_SUB, F_LABEL, F_SMALL = font("Oswald-Bold.ttf", 112), font("Inter-SemiBold.ttf", 48), font("Oswald-SemiBold.ttf", 56), font("Inter-SemiBold.ttf", 38)
 ease = lambda x: x * x * (3 - 2 * x)
 
 spec = json.load(open(sys.argv[1])); out = sys.argv[2]; base = os.path.dirname(os.path.abspath(sys.argv[1]))
@@ -79,10 +80,11 @@ logo = Image.open(LOGO).convert("RGB"); logo = logo.resize((820, int(820 * logo.
 def end_card(t):
     fr = Image.new("RGB", (W, H), (0, 0, 0)); a = min(1, t / 0.3)
     fr.paste(logo, ((W - logo.width) // 2 - 60, 520)); d = ImageDraw.Draw(fr, "RGBA")
-    centered(d, "FREE ROOF INSPECTION", F_LABEL, 1080, (245, 197, 66, int(255 * a)), 0, -60)
-    centered(d, "360-889-2532", font(92), 1170, (255, 255, 255, int(255 * a)), 0, -60)
-    centered(d, "Tap my profile to book · monarchome.com", F_SMALL, 1300, (220, 220, 220, int(255 * a)), 0, -60)
-    centered(d, "Clark County, WA", F_SMALL, 1370, (170, 170, 170, int(255 * a)), 0, -60)
+    centered(d, "FREE HONEST ROOF HEALTH REPORT", font("Oswald-Bold.ttf", 64), 1060, (245, 197, 66, int(255 * a)), 0, -60)
+    centered(d, "Owner-operated · No salespeople", F_SMALL, 1150, (255, 255, 255, int(255 * a)), 0, -60)
+    centered(d, "360-889-2532", font("Oswald-Bold.ttf", 110), 1205, (255, 255, 255, int(255 * a)), 0, -60)
+    centered(d, "Tap our profile to book · monarchome.com", F_SMALL, 1350, (220, 220, 220, int(255 * a)), 0, -60)
+    centered(d, "Clark County, WA", F_SMALL, 1410, (170, 170, 170, int(255 * a)), 0, -60)
     if a < 1: fr = Image.blend(Image.new("RGB", (W, H)), fr, a)
     return fr
 # ---------- render
@@ -104,13 +106,13 @@ for i in range(int(DUR * FPS)):
     lt = t - timing[sh["line"]][0]
     if L.get("title"):
         a = min(1, max(0, (t - shots[0]["t0"]) / 0.25)) if sh["line"] == 0 else 1
-        for li_, line in enumerate(L["title"]): centered(d, line, F_TITLE, 300 + li_ * 100, (255, 255, 255, int(255 * a)))
+        for li_, line in enumerate(L["title"]): centered(d, line, F_TITLE, 270 + li_ * 128, (255, 255, 255, int(255 * a)), 5)
     if L.get("label"):
         b_ = min(1, max(0, (lt + 0.1) / 0.3)); tw = d.textlength(L["label"], font=F_LABEL); x = (W - tw) / 2 - 40
-        d.rounded_rectangle([x - 28, 330, x + tw + 28, 418], 20, fill=(245, 197, 66, int(240 * b_))); d.text((x, 345), L["label"], font=F_LABEL, fill=(10, 10, 10, int(255 * b_)))
+        d.rounded_rectangle([x - 30, 328, x + tw + 30, 422], 14, fill=(245, 197, 66, int(240 * b_))); d.text((x, 336), L["label"], font=F_LABEL, fill=(10, 10, 10, int(255 * b_)))
     for (a0, a1, s) in subs:
         if a0 <= t < a1 + 0.15:
-            for j, line in enumerate(wrap(d, s, F_SUB, 760)): centered(d, line, F_SUB, 1240 + j * 64, (255, 255, 255, 255), 5)
+            for j, line in enumerate(wrap(d, s, F_SUB, 760)): centered(d, line, F_SUB, 1240 + j * 62, (255, 255, 255, 255), 4)
             break
     p.stdin.write(fr.tobytes())
 p.stdin.close(); p.wait()

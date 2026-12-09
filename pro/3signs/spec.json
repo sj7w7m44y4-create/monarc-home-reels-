@@ -9,6 +9,6 @@
   "label": "SIGN #2  CURLED OR LIFTED EDGES", "shots": [{"img": "curled.png", "move": "in", "rain": true}]},
  {"text": "Sign three. Stains on your ceiling or in your attic. That's water that already got past your roof, and it's often been leaking a while.",
   "label": "SIGN #3  STAINS INSIDE", "shots": [{"img": "ceiling.png", "move": "in"}, {"img": "attic.png", "move": "down"}]},
- {"text": "If you spotted any of these, don't let the next storm decide for you. I'll come take a look for free. No pressure, just an honest answer. Tap my profile or call the number on screen.",
-  "label": "FREE ROOF INSPECTION", "shots": [{"img": "newroof.png", "move": "in"}]}
+ {"text": "If you spotted any of these, don't let the next storm decide for you. We're owner-operated, so there are no salespeople. Just a free, honest roof health report. Tap our profile or call the number on screen.",
+  "label": "FREE ROOF HEALTH REPORT", "shots": [{"img": "newroof.png", "move": "in"}]}
 ]}

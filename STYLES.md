@@ -41,3 +41,18 @@ Checked against Instagram, Facebook and TikTok UI on Dec 8 2026.
 **Build**: `roblox/tools/make_reel.sh EPISODE` with `renders/EPISODE/lines.json` + `take.mp3` (ElevenLabs take).
 **Post**: GAMEPLAN.md "Posting accounts" (Instagram + Facebook via Windsor, TikTok via Buffer), same caption everywhere,
 only after Logan's yes. Before re-trying any post that was interrupted, check it did not already go live.
+
+## Style 2: "Monarc Pro" (approved Dec 8 2026) - realistic, professional info reels
+Reference video: `videos/2026-12-08-3-signs-storm-monarc-pro.mp4` ("3 Signs Your Roof Won't Survive the Next Big Storm").
+**Look**: photorealistic AI stills (ElevenLabs `flux-3-image`, 9:16, 1K ~290 credits each; hero hook may be 2K), animated in
+`pro/compose.py`: slow push/pan per shot, crossfades, rain on outdoor storm shots, dark gradient behind text. NO people
+(no hands either - crop them out). 6-8 photos per reel.
+**Type**: titles + labels in Oswald (Bold/SemiBold), subtitles in Inter SemiBold (`pro/fonts/`). Yellow #F5C542 label pill per
+section ("SIGN #1 ..."). Clean sentence subtitles, white with thin outline, lower third.
+**Voice**: ElevenLabs "Madeline - Professional Narrator" `vFGMZkgYSmUshOKNyTXb`, eleven_v4, natural pitch, "[warm, confident]".
+Speaks as WE (the company), never "I". Lines separated by "[long pause]".
+**Ending (every Monarc Pro reel)**: "We're owner-operated, so there are no salespeople. Just a free, honest roof health
+report. Tap our profile or call the number on screen." End card: logo, FREE HONEST ROOF HEALTH REPORT,
+Owner-operated · No salespeople, 360-889-2532, Tap our profile to book · monarchome.com, Clark County, WA.
+**Build**: write `pro/<slug>/spec.json` (lines: text, shots[img, move in|out|left|right|up|down, rain], label/title) + take.mp3,
+then `python3 pro/compose.py spec.json out.mp4`. Cost: ~3,000-3,500 credits per reel.

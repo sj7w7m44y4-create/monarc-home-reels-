@@ -156,3 +156,8 @@ First 4 weeks: (1) 3 things to check after a windstorm / free inspection offer (
 ## Approval -> posting (Logan: "I just say yes and you handle the rest")
 Sunday: send the week (reels + 2 Google posts). After Logan's yes: create one scheduled task per post slot that posts it on
 every platform, logs it in content/log.md, and checks a post did not already go live before any retry. Nothing posts without the yes.
+
+## EVERY post, every platform, every style (Logan, Dec 8 2026)
+Mention: owner-operated, no salespeople, free honest roof health report. Captions end with
+"Owner-operated · No salespeople · Free honest roof health report · 360-889-2532". Company voice is "we", never "I".
+The Google Tue/Thu task follows this too.
