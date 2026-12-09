@@ -97,7 +97,7 @@ Reference video: `videos/2026-12-08-3-signs-storm-monarc-pro.mp4` ("3 Signs Your
 (no hands either - crop them out). 6-8 photos per reel.
 **Type**: titles + labels in Oswald (Bold/SemiBold), subtitles in Inter SemiBold (`pro/fonts/`). Yellow #F5C542 label pill per
 section ("SIGN #1 ..."). Clean sentence subtitles, white with thin outline, lower third.
-**Voice**: ElevenLabs "Madeline - Professional Narrator" `vFGMZkgYSmUshOKNyTXb`, eleven_v4, natural pitch, "[warm, confident]".
+**Voice**: ElevenLabs "Kristen" `dfeOmy6Uay63tNhyO99j` (same voice as the Meta ad; Logan Dec 9 2026, replaced Madeline), eleven_v4, natural pitch, "[warm, confident]". Spell "Monarch" in prompts.
 Speaks as WE (the company), never "I". Lines separated by "[long pause]".
 **Ending (every Monarc Pro reel)**: "We're owner-operated, so there are no salespeople. Just a free, honest roof health
 report. Tap our profile or call the number on screen." End card: logo, FREE HONEST ROOF HEALTH REPORT,
