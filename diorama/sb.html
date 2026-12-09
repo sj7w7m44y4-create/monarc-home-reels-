@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Kaushan+Script&display=block">
+<style>html,body{margin:0;background:#000}canvas{display:block;width:1920px;height:1080px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js"}}</script>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import * as THREE from 'three';
+window.THREE = THREE;
+const load = (src) => new Promise((r, j) => { const s = document.createElement('script'); s.src = src; s.onload = r; s.onerror = j; document.head.appendChild(s); });
+await load('lib/stage.js'); await load('lib/sound.js'); await load('monarc.js');
+const style = window.MONARC_STYLE;
+const n = +(new URLSearchParams(location.search).get('samples') || 16);
+window.S = await K.run(document.getElementById('c'), style, { samples: n });
+window.DURATION = style.duration;
+window.seek = (t, n) => window.S.seek(t, n);
+window.ready = true;
+</script></body></html>
