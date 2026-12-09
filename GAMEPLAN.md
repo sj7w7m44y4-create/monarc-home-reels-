@@ -106,9 +106,10 @@ Lead tracking: ask every new lead "how did you find us?" and tell Claude when on
 ## Posting accounts (Windsor.ai, connected Dec 8 2026) - every reel goes to all of these after Logan's "yes"
 - Instagram `17841477751145299` (monarchomeimprovement): action `create_video_post`, video_url = raw.githubusercontent URL. `delete_media` exists now.
 - Facebook Page `843085972228338` (Monarc Home), connector `facebook_organic`: action `create_reel` (3-90 s, 9:16), `description` = caption. `delete_post` exists.
-- TikTok `_0000xhKWkNKMjyMayUkk75U349em1yZrRRs` (Monarc Home), connector `tiktok_organic`: `create_video_post`. TikTok may refuse
-  the GitHub URL, and posts land PRIVATE until TikTok approves Windsor's app: tell Logan to make it public in the TikTok app.
-  If TikTok refuses the URL, send Logan the MP4 to upload himself.
+- TikTok @monarc.home: post through the BUFFER connector (Windsor's TikTok refuses GitHub URLs). Buffer org `6b189e39b4c0f57301a8bad6`,
+  TikTok channel `6b189ec05ead0a865d63efd8`. `upload_asset` with the raw.githubusercontent URL -> `create_post` with
+  schedulingType automatic, mode shareNow, assets [{video:{id}}], text = caption. Publishes publicly on its own (tested Dec 8 2026).
+  Buffer free plan: 3 channels, 10 queued posts.
 - Same caption everywhere; "Vancouver, WA" in the first two lines; one ask (free roof inspection / link in bio).
 
 ## Every reel, no exceptions (Logan, Dec 8 2026)
