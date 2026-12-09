@@ -49,13 +49,54 @@
   // a hop between two 3D points, with a squash on landing: [x, y, z, squash]
   const hop3 = (t, t0, len, A, B, h) => { const u = K.clamp((t - t0) / len), e = K.ease.inOut(u), land = t - t0 - len; return [K.lerp(A[0], B[0], e), K.lerp(A[1], B[1], e) + h * Math.sin(Math.PI * u), K.lerp(A[2], B[2], e), land > 0 ? Math.exp(-land * 14) * Math.sin(land * 30) * 0.12 : 0]; };
 
+  // the vertical ad's text: a big hook, a standing offer banner, large captions and an end card that points at the form button
+  function adOverlay(ctx, t, W, H) {
+    const fade = (w) => K.seg(t, w[0], w[0] + 0.25, K.ease.out) * (1 - K.seg(t, w[1] - 0.25, w[1]));
+    const pill = (x, y, w, h, r, fill) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); };
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    // hook, on screen from the first frame
+    let a = t < 0.05 ? 1 : 1 - K.seg(t, AD.hook.t[1] - 0.25, AD.hook.t[1]);
+    if (a > 0) {
+      ctx.globalAlpha = a; const pop = 1 + 0.04 * (1 - K.seg(t, 0, 0.35, K.ease.out));
+      ctx.save(); ctx.translate(W / 2, 470); ctx.scale(pop, pop);
+      ctx.font = '600 96px "Fredoka"'; const mw = Math.max(...AD.hook.lines.map((l) => ctx.measureText(l).width));
+      pill(-mw / 2 - 48, -170, mw + 96, 3 * 108 + 104, 40, 'rgba(22,26,34,0.86)');
+      ctx.fillStyle = '#ffffff'; AD.hook.lines.forEach((l, i) => ctx.fillText(l, 0, -112 + i * 108));
+      ctx.font = '600 48px "Fredoka"'; ctx.fillStyle = PAL.accent; ctx.fillText(AD.hook.sub, 0, -112 + 3 * 108 - 8);
+      ctx.restore(); ctx.globalAlpha = 1;
+    }
+    // offer banner
+    a = fade(AD.banner.t);
+    if (a > 0) {
+      ctx.globalAlpha = a; ctx.font = '600 46px "Fredoka"'; const w = ctx.measureText(AD.banner.text).width + 70, y = 330 - (1 - K.seg(t, AD.banner.t[0], AD.banner.t[0] + 0.3, K.ease.out)) * 20;
+      pill((W - w) / 2, y, w, 84, 42, PAL.accent); ctx.fillStyle = PAL.dark; ctx.fillText(AD.banner.text, W / 2, y + 44); ctx.globalAlpha = 1;
+    }
+    // captions
+    for (const c of AD.captions) {
+      a = fade(c.t); if (a <= 0) continue;
+      ctx.globalAlpha = a; ctx.font = '600 66px "Fredoka"'; const mw = Math.max(...c.lines.map((l) => ctx.measureText(l).width)), h = 40 + c.lines.length * 80, y = 1420 - h + (1 - K.seg(t, c.t[0], c.t[0] + 0.3, K.ease.out)) * 18;
+      pill((W - mw) / 2 - 44, y, mw + 88, h, 34, 'rgba(22,26,34,0.84)'); ctx.fillStyle = '#ffffff'; c.lines.forEach((l, i) => ctx.fillText(l, W / 2, y + 20 + 80 * (i + 0.5) + 2)); ctx.globalAlpha = 1;
+    }
+    // end card
+    a = fade(AD.end.t);
+    if (a > 0) {
+      const e = AD.end, y = 1120 + (1 - K.seg(t, e.t[0], e.t[0] + 0.35, K.ease.outBack)) * 40;
+      ctx.globalAlpha = a; pill(70, y, W - 140, 320, 40, 'rgba(18,20,26,0.92)');
+      ctx.font = '600 78px "Fredoka"'; ctx.fillStyle = '#ffffff'; ctx.fillText(e.title, W / 2, y + 70);
+      ctx.font = '600 50px "Fredoka"'; ctx.fillStyle = PAL.accent; ctx.fillText(e.l2, W / 2, y + 145);
+      ctx.font = '500 44px "Fredoka"'; ctx.fillStyle = '#ffffff'; ctx.fillText(e.l3, W / 2, y + 210);
+      ctx.font = '500 32px "Fredoka"'; ctx.fillStyle = '#aab3bd'; ctx.fillText(e.l4, W / 2, y + 272);
+      ctx.globalAlpha = 1;
+    }
+  }
+
   registerStyle(window.MONARC_STYLE = {
     id: 'monarc-tiny-diorama',
     name: 'Tiny Diorama',
     family: 'Spaces and journeys',
     topic: 'How a free honest roof health report from Monarc works',
     duration: DURATION,
-    fonts: [FONT, SCRIPT, '600 58px "Fredoka"'],
+    fonts: [FONT, SCRIPT, '600 58px "Fredoka"', '500 44px "Fredoka"'],
     render: { samples: 72, shutter: 0.5, tone: 'neutral', exposure: 1.0, bloom: 0.3, bloomThreshold: 1.05, vignette: 0.2, grain: 0.01, saturation: 1.08, contrast: 1.03, fov: 20, near: 1, far: 300, background: PAL.backdrop },
 
     build(S) {
@@ -203,9 +244,14 @@
       };
       const turn = (t) => { const u = t / ANIM; return (-14 + 24 * u * (1.3 - 0.3 * u)) * D2R; };
       const toWorld = (p, th) => [p[0] * Math.cos(th) + p[2] * Math.sin(th), p[1], -p[0] * Math.sin(th) + p[2] * Math.cos(th)];
-      const cam = {
-        orbit: K.path([[0, [-4, 25, 25.5]], [3.2, [-1, 26, 21]], [5.6, [2, 27, 14.8]], [ANIM, [6, 28.5, 13.8]], [14, [7.6, 29.0, 13.3]]]),   // degrees round, degrees up, distance
-        aim: K.path([[0, [0.3, 0.5, 0.2]], [3.2, [1.7, 0.7, 0.9]], [5.6, [3.9, 1.25, 1.35]], [ANIM, [4.45, 0.55, 1.75]], [14, [4.55, 0.55, 1.82]]]),  // on the tile, so it turns with it
+      const V = S.H > S.W;      // vertical (9:16) framing: steeper, wider lens, the tile stacked down the frame
+      const camV = {   // opens close on the rainy roof, pulls back to show the town, then follows the story in
+        orbit: K.path([[0, [32, 33, 14]], [1.6, [30, 38, 25]], [3.2, [30, 40, 30]], [5.6, [33, 38, 23]], [ANIM, [36, 37, 21]], [DURATION, [37.3, 37, 20.6]]]),
+        aim: K.path([[0, [4.45, 2.3, 0.9]], [1.6, [2.7, 0.9, 1.2]], [3.2, [2.1, 0.6, 1.7]], [5.6, [3.9, 0.95, 2.0]], [ANIM, [4.35, 0.05, 2.4]], [DURATION, [4.4, 0.05, 2.45]]]),
+      };
+      const cam = V ? camV : {
+        orbit: K.path([[0, [-4, 25, 25.5]], [3.2, [-1, 26, 21]], [5.6, [2, 27, 14.8]], [ANIM, [6, 28.5, 13.8]], [DURATION, [7.6, 29.0, 13.3]]]),   // degrees round, degrees up, distance
+        aim: K.path([[0, [0.3, 0.5, 0.2]], [3.2, [1.7, 0.7, 0.9]], [5.6, [3.9, 1.25, 1.35]], [ANIM, [4.45, 0.55, 1.75]], [DURATION, [4.55, 0.55, 1.82]]]),  // on the tile, so it turns with it
       };
       const c0 = new THREE.Color(), sunA = new THREE.Color('#dfe6f0'), sunB = new THREE.Color('#ffdcb0'), skyA = new THREE.Color('#c9d6ec'), skyB = new THREE.Color('#b4c6ff'), paperA = new THREE.Color(PAL.overcast), paperB = new THREE.Color(PAL.backdrop);
       const qTmp = new THREE.Quaternion(), vTmp = new THREE.Vector3();
@@ -293,7 +339,7 @@
           shade.rotation.z = th;
           const truckP = [v.p.x, 0.5, v.p.z];
           const subject = t < T.out ? mix([HOME.x - 0.6, 1.2, HOME.z + 0.8], truckP, K.seg(t, 0.4, 1.4, K.ease.inOut)) : mix(truckP, [o[0], Math.max(0.6, o[1] + 0.4), o[2]], K.seg(t, T.out, T.out + 0.6, K.ease.inOut));
-          K.look(camera, cp, ca); K.focus(camera, toWorld(subject, th), (dist / 25) * K.lerp(0.34, 0.24, K.seg(t, 8.2, 9.6, K.ease.inOut)));
+          K.look(camera, cp, ca, V ? 30 : 20); K.focus(camera, toWorld(subject, th), (dist / 25) * (V ? 0.8 : 1) * K.lerp(0.34, 0.24, K.seg(t, 8.2, 9.6, K.ease.inOut)));
 
           signs.forEach((s, i) => {
             const wp = toWorld([s.g.position.x, 0, s.g.position.z], th), f = t - FLIPS[i];
@@ -304,17 +350,22 @@
         },
         // small captions under the picture: what each beat means, and how to reach Monarc at the end
         overlay(ctx, t, W, H) {
+          if (H > W) return adOverlay(ctx, t, W, H);
+          const vert = H > W, big = vert ? 62 : 66, small = vert ? 40 : 44;
           for (const c of CAPTIONS) {
             const a = K.seg(t, c.t[0], c.t[0] + 0.3, K.ease.out) * (1 - K.seg(t, c.t[1] - 0.3, c.t[1]));
             if (a <= 0) continue;
             ctx.globalAlpha = a; const rise = (1 - K.seg(t, c.t[0], c.t[0] + 0.35, K.ease.out)) * 18;
-            ctx.font = '600 66px "Fredoka"'; const w1 = ctx.measureText(c.text).width;
-            let w2 = 0; if (c.sub) { ctx.font = '500 44px "Fredoka"'; w2 = ctx.measureText(c.sub).width; }
-            const bw = Math.max(w1, w2) + 90, bh = c.sub ? 170 : 108, bx = (W - bw) / 2, by = H - 70 - bh + rise;
-            ctx.fillStyle = 'rgba(28,33,44,0.78)'; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 30); ctx.fill();
+            let lines = [c.text], subs = c.sub ? [c.sub] : [];
+            if (vert) { lines = c.text.split(' · '); if (lines.length === 1 && c.text.length > 24) { const w = c.text.split(' '), h = Math.ceil(w.length / 2); lines = [w.slice(0, h).join(' '), w.slice(h).join(' ')]; } subs = c.sub ? c.sub.split(' · ').reduce((acc, x, i) => (i % 2 ? (acc[acc.length - 1] += ' · ' + x) : acc.push(x), acc), []) : []; }
+            ctx.font = `600 ${big}px "Fredoka"`; let mw = Math.max(...lines.map((l) => ctx.measureText(l).width));
+            ctx.font = `500 ${small}px "Fredoka"`; if (subs.length) mw = Math.max(mw, ...subs.map((l) => ctx.measureText(l).width));
+            const lh = big * 1.18, sh = small * 1.3, bw = mw + 90, bh = 44 + lines.length * lh + subs.length * sh + (subs.length ? 8 : 0);
+            const bx = (W - bw) / 2, by = (vert ? 1425 - bh : H - 70 - bh) + rise;
+            ctx.fillStyle = 'rgba(28,33,44,0.8)'; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 30); ctx.fill();
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.font = '600 66px "Fredoka"'; ctx.fillStyle = '#ffffff'; ctx.fillText(c.text, W / 2, by + (c.sub ? 58 : bh / 2 + 2));
-            if (c.sub) { ctx.font = '500 44px "Fredoka"'; ctx.fillStyle = PAL.accent; ctx.fillText(c.sub, W / 2, by + 122); }
+            ctx.font = `600 ${big}px "Fredoka"`; ctx.fillStyle = '#ffffff'; lines.forEach((l, i) => ctx.fillText(l, W / 2, by + 22 + lh * (i + 0.5) + 2));
+            ctx.font = `500 ${small}px "Fredoka"`; ctx.fillStyle = PAL.accent; subs.forEach((l, i) => ctx.fillText(l, W / 2, by + 22 + lines.length * lh + 8 + sh * (i + 0.5)));
             ctx.globalAlpha = 1;
           }
         },

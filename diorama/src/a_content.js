@@ -45,7 +45,17 @@
     cheer: [8.7, 9.0],
   };
   const FLIPS = [1.5, 6.3, 8.2];
-  const ANIM = 10.5, DURATION = 15.0;   // the motion is timed on ANIM; the last 1.5 s holds the picture while the tile keeps turning
+  const ANIM = 10.5, DURATION = 13.5;   // the motion is timed on ANIM; the last 1.5 s holds the picture while the tile keeps turning
+  // vertical ad layout (9:16, safe inside a 4:5 centre crop: y 285..1635, and clear of the Reels buttons below 1440)
+  const AD = {
+    hook: { t: [0.0, 3.2], lines: ['How many years', 'does your roof', 'have left?'], sub: 'Clark County, WA' },
+    banner: { t: [3.0, DURATION + 1], text: 'FREE Roof Health Report · Clark County' },
+    captions: [
+      { t: [3.9, 6.85], lines: ['The owner comes out himself.', 'No salespeople.'] },
+      { t: [7.05, 10.55], lines: ['Free, honest roof health report', "even if nothing's wrong"] },
+    ],
+    end: { t: [10.6, DURATION + 1], title: 'Tap \u201cGet Quote\u201d below', l2: '30 seconds · No salespeople', l3: 'or call 360-889-2532', l4: 'Owner-operated · WA Lic. MONARH*753Q4' },
+  };
   const CAPTIONS = [
     { t: [0.15, 3.7], text: 'How long will your roof last? · Clark County, WA' },
     { t: [3.9, 6.85], text: 'The owner comes out. No salespeople.' },
