@@ -1,0 +1,14 @@
+{"take": "take.mp3", "end_card": true, "lines": [
+ {"text": "If your gutters look like this after a storm... your roof is already losing the fight.",
+  "title": ["3 SIGNS YOUR ROOF", "WON'T SURVIVE THE", "NEXT BIG STORM"], "shots": [{"img": "hook.png", "move": "in", "rain": true}]},
+ {"text": "Here are three signs to check before the next big one hits Clark County.",
+  "label": "CLARK COUNTY, WA", "shots": [{"img": "storm.png", "move": "up", "rain": true}]},
+ {"text": "Sign one. Granules in your gutters. Those little black grains are your shingles' armor against sun and weather. When they wash off, the shingle underneath ages fast.",
+  "label": "SIGN #1  GRANULES IN THE GUTTERS", "shots": [{"img": "hook.png", "move": "right"}, {"img": "bald.png", "move": "in"}]},
+ {"text": "Sign two. Curled or lifted edges. A shingle that's lifting is a shingle the wind can grab. One goes, and the next storm takes more.",
+  "label": "SIGN #2  CURLED OR LIFTED EDGES", "shots": [{"img": "curled.png", "move": "in", "rain": true}]},
+ {"text": "Sign three. Stains on your ceiling or in your attic. That's water that already got past your roof, and it's often been leaking a while.",
+  "label": "SIGN #3  STAINS INSIDE", "shots": [{"img": "ceiling.png", "move": "in"}, {"img": "attic.png", "move": "down"}]},
+ {"text": "If you spotted any of these, don't let the next storm decide for you. I'll come take a look for free. No pressure, just an honest answer. Tap my profile or call the number on screen.",
+  "label": "FREE ROOF INSPECTION", "shots": [{"img": "newroof.png", "move": "in"}]}
+]}
