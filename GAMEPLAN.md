@@ -118,7 +118,7 @@ Lead tracking: ask every new lead "how did you find us?" and tell Claude when on
   "Clark County's number one roofer... according to my mom." / "Free roof inspections. Tap my profile."
   The "#1" claim is ONLY ever made as this joke (no proof of a ranking exists, so never state it straight). Vary the punchline
   sometimes (e.g. "according to my mom", "my dog agrees") but always keep it obviously a joke.
-- End card (automatic): logo, "Clark County's #1 Roofer*" + "*according to my mom", 360-409-3167 in the script font,
+- End card (automatic): logo, "Clark County's #1 Roofer*" + "*according to my mom", 360-889-2532 (GHL tracking line, forwards to cell) in the script font,
   FREE ROOF INSPECTION, "Tap my profile to book · monarchome.com".
-- Caption: Clark County, WA in the first line, the free inspection + 360-409-3167 + monarchome.com, and end with a
+- Caption: Clark County, WA in the first line, the free inspection + 360-889-2532 + monarchome.com, and end with a
   comment question (e.g. "Staples or clips? Be honest 👇") to drive engagement.

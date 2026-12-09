@@ -51,7 +51,7 @@ const EndCard: React.FC = () => {
         <div style={{ fontWeight: 900, fontSize: 52, color: 'white', textTransform: 'uppercase', letterSpacing: 1 }}>Clark County's #1 Roofer*</div>
         <div style={{ fontWeight: 700, fontStyle: 'italic', fontSize: 44, color: '#e0e0e0', marginTop: 10 }}>*according to my mom</div>
       </div>
-      <div style={{ fontFamily: 'Kaushan', fontSize: 108, color: 'white', marginTop: 34, ...rise(11) }}>360-409-3167</div>
+      <div style={{ fontFamily: 'Kaushan', fontSize: 108, color: 'white', marginTop: 34, ...rise(11) }}>360-889-2532</div>
       <div style={{ marginTop: 22, ...rise(17) }}>
         <div style={{ display: 'inline-block', background: '#F5C542', color: 'black', fontWeight: 900, fontSize: 56, padding: '14px 30px', borderRadius: 18, textTransform: 'uppercase' }}>Free roof inspection</div>
         <div style={{ fontWeight: 700, fontSize: 42, color: 'white', marginTop: 26, lineHeight: 1.35 }}>Tap my profile to book<br />monarchome.com</div>
