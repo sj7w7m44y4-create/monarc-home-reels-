@@ -204,8 +204,8 @@
       const turn = (t) => { const u = t / ANIM; return (-14 + 24 * u * (1.3 - 0.3 * u)) * D2R; };
       const toWorld = (p, th) => [p[0] * Math.cos(th) + p[2] * Math.sin(th), p[1], -p[0] * Math.sin(th) + p[2] * Math.cos(th)];
       const cam = {
-        orbit: K.path([[0, [-4, 25, 25.5]], [3.2, [-1, 26, 21]], [5.6, [2, 27, 14.8]], [ANIM, [6, 28.5, 13.8]], [DURATION, [7.6, 29.0, 13.3]]]),   // degrees round, degrees up, distance
-        aim: K.path([[0, [0.3, 0.5, 0.2]], [3.2, [1.7, 0.7, 0.9]], [5.6, [3.9, 1.25, 1.35]], [ANIM, [4.45, 0.55, 1.75]], [DURATION, [4.55, 0.55, 1.82]]]),  // on the tile, so it turns with it
+        orbit: K.path([[0, [-4, 25, 25.5]], [3.2, [-1, 26, 21]], [5.6, [2, 27, 14.8]], [ANIM, [6, 28.5, 13.8]], [14, [7.6, 29.0, 13.3]]]),   // degrees round, degrees up, distance
+        aim: K.path([[0, [0.3, 0.5, 0.2]], [3.2, [1.7, 0.7, 0.9]], [5.6, [3.9, 1.25, 1.35]], [ANIM, [4.45, 0.55, 1.75]], [14, [4.55, 0.55, 1.82]]]),  // on the tile, so it turns with it
       };
       const c0 = new THREE.Color(), sunA = new THREE.Color('#dfe6f0'), sunB = new THREE.Color('#ffdcb0'), skyA = new THREE.Color('#c9d6ec'), skyB = new THREE.Color('#b4c6ff'), paperA = new THREE.Color(PAL.overcast), paperB = new THREE.Color(PAL.backdrop);
       const qTmp = new THREE.Quaternion(), vTmp = new THREE.Vector3();

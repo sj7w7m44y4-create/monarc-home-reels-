@@ -45,9 +45,9 @@
     cheer: [8.7, 9.0],
   };
   const FLIPS = [1.5, 6.3, 8.2];
-  const ANIM = 10.5, DURATION = 14.0;   // the motion is timed on ANIM; the last 1.5 s holds the picture while the tile keeps turning
+  const ANIM = 10.5, DURATION = 15.0;   // the motion is timed on ANIM; the last 1.5 s holds the picture while the tile keeps turning
   const CAPTIONS = [
-    { t: [0.15, 3.7], text: 'Roof leaking? · Clark County, WA' },
+    { t: [0.15, 3.7], text: 'How long will your roof last? · Clark County, WA' },
     { t: [3.9, 6.85], text: 'The owner comes out. No salespeople.' },
     { t: [7.05, DURATION + 1], text: 'Free honest roof health report', sub: 'Owner-operated · Monarc Home · 360-889-2532' },
   ];
