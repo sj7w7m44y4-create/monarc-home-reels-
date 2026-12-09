@@ -40,20 +40,21 @@ def main(md, lines_path, out):
         return out
     lines = json.load(open(lines_path))
     clips = []
-    for text, _speed, gap in lines:
-        clips.append(("huss" if text.lower().startswith("huss") else "voice", text, say(text) if not text.lower().startswith("huss") else None, gap))
+    for row in lines:
+        text, gap = row[0], row[2]
+        clips.append(("huss" if text.lower().startswith("huss") else "voice", text, say(text) if not text.lower().startswith("huss") else None, gap, len(row) > 3 and row[3] == "endcard"))
     voices = [c[2] for c in clips if c[0] == "voice"]
     pk = max(np.abs(v).max() for v in voices)
     ref_rms = np.sqrt(np.mean(np.concatenate([v[np.abs(v) > .02 * pk] for v in voices]) ** 2)) / pk * 0.9
     h, _ = librosa.load(HUSS, sr=SR)
     h = h / np.sqrt(np.mean(h[np.abs(h) > .02] ** 2)) * ref_rms * 0.95
     t = 0.3; parts = [np.zeros(int(0.3 * SR))]; timing = []
-    for kind, text, a, gap in clips:
+    for kind, text, a, gap, card in clips:
         s = fade(a / pk * 0.9) if kind == "voice" else h
         d = len(s) / SR
-        timing.append({"text": text, "start": round(t, 3), "end": round(t + d, 3)})
+        timing.append({"text": text, "start": round(t, 3), "end": round(t + d, 3), **({"endcard": True} if card else {})})
         parts += [s, np.zeros(int(gap * SR))]; t += d + gap
-    parts.append(np.zeros(int(2.6 * SR)))
+    parts.append(np.zeros(int((1.3 if any(x.get("endcard") for x in timing) else 2.6) * SR)))   # shorter tail when the CTA plays over the end card
     a = np.concatenate(parts); a = a / (np.abs(a).max() * 1.05)
     sf.write(out + ".wav", a.astype(np.float32), SR)
     json.dump({"lines": timing, "total": round(len(a) / SR, 3)}, open(out + ".json", "w"), indent=1)

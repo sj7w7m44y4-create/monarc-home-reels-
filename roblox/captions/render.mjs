@@ -6,7 +6,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const [input, capsFile, out] = process.argv.slice(2);
 fs.copyFileSync(input, path.join(here, 'public', 'video.mp4'));
 const caps = JSON.parse(fs.readFileSync(capsFile, 'utf8'));
-const inputProps = { video: 'video.mp4', captions: caps.captions, durationSec: caps.durationSec, combineMs: caps.combineMs ?? 650, highlight: '#FFE14D', y: 1190, centerX: 455, endCardSec: caps.endCardSec };
+const inputProps = { video: 'video.mp4', captions: caps.captions, durationSec: caps.durationSec, combineMs: caps.combineMs ?? 650, highlight: '#FFE14D', y: 1190, centerX: 455, endCardSec: caps.endCardSec, locationTag: caps.locationTag };
 const serveUrl = await bundle({ entryPoint: path.join(here, 'src', 'index.ts'), publicDir: path.join(here, 'public') });
 const browserExecutable = '/usr/bin/google-chrome';
 const composition = await selectComposition({ serveUrl, id: 'CaptionedVideo', inputProps, browserExecutable });

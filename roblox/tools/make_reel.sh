@@ -13,6 +13,6 @@ python3 tools/render_episode.py "$EP" "$R/$EP.mp4" --vo "$R/vo.json"            
 python3 tools/mix.py "$EP" "$R/vo.json" "$R/mix.wav" --duration "$DUR"                          # 4. sound effects under the voice
 ffmpeg -loglevel error -y -i "$R/$EP.mp4" -i "$R/mix.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$R/${EP}_av.mp4"
 python3 tools/make_captions.py "$R/vo.json" "$R/captions.json"
-python3 -c "import json;p='$R/captions.json';c=json.load(open(p));c['durationSec']=float('$DUR');c['endCardSec']=round(json.load(open('$R/vo.json'))['lines'][-1]['end']+0.25,2);json.dump(c,open(p,'w'))"
+python3 -c "import json;p='$R/captions.json';c=json.load(open(p));c['durationSec']=float('$DUR');L=json.load(open('$R/vo.json'))['lines'];E=[x for x in L if x.get('endcard')];c['endCardSec']=round(E[0]['start']-0.15 if E else L[-1]['end']+0.25,2);c['locationTag']='Clark County, WA';json.dump(c,open(p,'w'))"
 cd captions && node render.mjs "$R/${EP}_av.mp4" "$R/captions.json" "$R/${EP}_final.mp4"     # 5. Remotion captions
 echo "DONE: $R/${EP}_final.mp4"
