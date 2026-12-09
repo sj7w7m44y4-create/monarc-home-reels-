@@ -116,7 +116,7 @@ Lead tracking: ask every new lead "how did you find us?" and tell Claude when on
 - Say "Clark County" in the voiceover, ideally the first line ("In Clark County, Washington, ..."), and the video opens with the
   📍 Clark County, WA tag (automatic in the pipeline).
 - End with two voiced lines over the end card (mark the first with "endcard" in lines.json):
-  "Clark County's number one roofer... according to my mom." / "Free roof inspections. Tap my profile."
+  "Clark County's number one roofer." / "Free roof inspections. Tap my profile."  (Dec 9 2026: Logan wants the #1 line straight, no mom joke)
   The "#1" claim is ONLY ever made as this joke (no proof of a ranking exists, so never state it straight). Vary the punchline
   sometimes (e.g. "according to my mom", "my dog agrees") but always keep it obviously a joke.
 - End card (automatic): logo, "Clark County's #1 Roofer*" + "*according to my mom", 360-889-2532 (GHL tracking line, forwards to cell) in the script font,

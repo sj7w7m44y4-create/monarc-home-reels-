@@ -48,8 +48,8 @@ const EndCard: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: 'black', opacity: a, alignItems: 'center', justifyContent: 'center', fontFamily: 'Montserrat', textAlign: 'center', paddingRight: 150 }}>
       <Img src={staticFile('logo.png')} style={{ width: 780, marginTop: -170, transform: `scale(${interpolate(sp(0), [0, 1], [0.85, 1])})` }} />
       <div style={{ marginTop: -50, ...rise(5) }}>
-        <div style={{ fontWeight: 900, fontSize: 52, color: 'white', textTransform: 'uppercase', letterSpacing: 1 }}>Clark County's #1 Roofer*</div>
-        <div style={{ fontWeight: 700, fontStyle: 'italic', fontSize: 44, color: '#e0e0e0', marginTop: 10 }}>*according to my mom</div>
+        <div style={{ fontWeight: 900, fontSize: 58, color: 'white', textTransform: 'uppercase', letterSpacing: 1 }}>Clark County's #1 Roofer</div>
+        <div style={{ fontWeight: 700, fontSize: 40, color: '#e0e0e0', marginTop: 10 }}>Owner-operated · No salespeople</div>
       </div>
       <div style={{ fontFamily: 'Kaushan', fontSize: 108, color: 'white', marginTop: 34, ...rise(11) }}>360-889-2532</div>
       <div style={{ marginTop: 22, ...rise(17) }}>

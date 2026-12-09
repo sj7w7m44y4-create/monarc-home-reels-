@@ -38,6 +38,16 @@ gutters) keep the old shape.
 | Hockinson | log homes on a hill | tall timber, woodpile, firewood smoke | light snow dusting |
 | Vancouver (Uptown) | narrow old bungalows and Victorians | street trees, string lights, parked cars | night, wet reflections |
 
+### Story rules (Logan, Dec 9 2026 - after v1 Battle Ground/Camas were rejected)
+- Relatable homeowner situations, simple, dumb and funny, leaning to WORST-CASE disasters (ceiling caves in on Christmas
+  dinner, roof blows onto a trampoline). No abstract premises (moss paying rent, roofs retiring). Reference tone:
+  "Camas: worst possible moment" (videos/2026-12-20-camas-worst-moment.mp4). Innuendo OK (PG-13), nothing explicit.
+- End line: "Clark County's number one roofer." said straight (Logan's call, he accepts the risk). No "according to my mom".
+  End card: CLARK COUNTY'S #1 ROOFER / Owner-operated · No salespeople.
+- Every NEW model (houses, furniture, props, characters' extras) is built in Blender (blender/build_town2.py -> town2.glb),
+  never improvised from boxes in three.js. Check 3 stills per shot (/home/claude/stills.sh pattern) before rendering.
+  Render ONE reel at a time (~1.2-2 s/frame on this machine).
+
 ### Script shape "In this town v2" (Logan's prompt, Dec 9 2026; all new funny reels)
 Write a 45-to-60 second vertical short script starting with: "In this town, [an impossible rule]." Deadpan and fast, 7-9 words
 a sentence on average. The rule works by a specific number. 2-3 quick examples with named characters. Personal turn: "Me?" =
