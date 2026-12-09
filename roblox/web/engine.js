@@ -104,6 +104,7 @@ export async function createStage({ width = 1080, height = 1920, fov = 38 } = {}
   };
   const setLook = (name) => { const L = LOOKS[name]; setSky(...L.sky); hemi.color.set(L.hemi[0]); hemi.intensity = L.hemi[1]; sun.color.set(L.sun[0]); sun.intensity = L.sun[1]; sun.position.set(...L.sun[2]); scene.fog.color.set(L.fog); renderer.toneMappingExposure = L.exp; vig.uniforms.dark.value = L.dark; };
   setLook('day');
+  const addLook = (name, L) => (LOOKS[name] = L);          // new town looks are ADDED, existing presets never change
 
   // assets
   const loader = new GLTFLoader();
@@ -196,5 +197,5 @@ export async function createStage({ width = 1080, height = 1920, fov = 38 } = {}
   const look = (pos, target, aperture = 0.003) => { camera.position.set(...pos); camera.lookAt(...target); focusOn(Math.hypot(pos[0] - target[0], pos[1] - target[1], pos[2] - target[2]), aperture); };
   const frame = (t) => { vig.uniforms.seed.value = Math.floor(t * 30) % 97; composer.render(); };
 
-  return { THREE, renderer, scene, camera, composer, bokeh, vig, setLook, setSky, hemi, sun, house, attic, prop, lights, street, character, moves, look, focusOn, frame, findIn, worldPos, FACES };
+  return { THREE, renderer, scene, camera, composer, bokeh, vig, setLook, addLook, ground, setSky, hemi, sun, house, attic, prop, lights, street, character, moves, look, focusOn, frame, findIn, worldPos, FACES };
 }

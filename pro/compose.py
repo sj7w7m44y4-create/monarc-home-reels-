@@ -42,7 +42,40 @@ imgs = {}
 def img(name):
     if name not in imgs: imgs[name] = Image.open(os.path.join(base, name)).convert("RGB")
     return imgs[name]
+from PIL import ImageFilter, ImageEnhance
+BGS = {}
+CW, CH, CX, CY = 1000, 563, 40, 560          # "card" layout for landscape images (used by the before/after reels)
+def card_of(name, z):
+    src = img(name); sw, shh = src.size; ar = CW / CH
+    cw, ch = (shh * ar, shh) if sw / shh > ar else (sw, sw / ar); cw, ch = cw / z, ch / z
+    return src.resize((CW, CH), Image.LANCZOS, box=(sw / 2 - cw / 2, shh / 2 - ch / 2, sw / 2 + cw / 2, shh / 2 + ch / 2))
+def card_frame(sh, t, u):
+    name = sh["img"]
+    if name not in BGS:
+        src = img(name); sw, shh = src.size; s = max(W / sw, H / shh)
+        bg = src.resize((int(sw * s) + 1, int(shh * s) + 1)).crop((0, 0, W, H)).filter(ImageFilter.GaussianBlur(40))
+        BGS[name] = ImageEnhance.Brightness(bg).enhance(0.45)
+    fr = BGS[name].copy(); z = 1.0 + 0.06 * u
+    c = card_of(name, z)
+    if sh.get("wipe_to"):
+        c2 = card_of(sh["wipe_to"], z); w = ease(min(1, max(0, (t - sh["t0"] - 0.6) / 1.4)))
+        x = int(CW * w)
+        if x > 0: c.paste(c2.crop((0, 0, x, CH)), (0, 0))
+    m = Image.new("L", (CW, CH), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, CW - 1, CH - 1], 26, fill=255)
+    fr.paste(c, (CX, CY), m)
+    d = ImageDraw.Draw(fr, "RGBA")
+    if sh.get("wipe_to"):
+        if 0 < x < CW: d.rectangle([CX + x - 3, CY, CX + x + 3, CY + CH], fill=(255, 255, 255, 255))
+        for txt, xx, on in (("BEFORE", CX + CW - 24, x < CW - 200), ("AFTER", CX + 24, x > 200)):
+            if not on: continue
+            tw = d.textlength(txt, font=F_SMALL); x0 = xx - tw - 28 if txt == "BEFORE" else xx
+            d.rounded_rectangle([x0, CY + 20, x0 + tw + 28, CY + 74], 12, fill=(0, 0, 0, 170)); d.text((x0 + 14, CY + 25), txt, font=F_SMALL, fill=(255, 255, 255, 255))
+    if sh.get("tag"):
+        tw = d.textlength(sh["tag"], font=font("Inter-SemiBold.ttf", 26)); x0 = CX + 18; y0 = CY + CH - 50
+        d.rounded_rectangle([x0, y0, x0 + tw + 24, y0 + 36], 10, fill=(0, 0, 0, 150)); d.text((x0 + 12, y0 + 3), sh["tag"], font=font("Inter-SemiBold.ttf", 26), fill=(235, 235, 235, 255))
+    return fr
 def frame_of(sh, t):
+    if sh.get("fit") == "card": return card_frame(sh, t, ease(min(1, max(0, (t - sh["t0"]) / (sh["t1"] - sh["t0"])))))
     src = img(sh["img"]); u = ease(min(1, max(0, (t - sh["t0"]) / (sh["t1"] - sh["t0"]))))
     ar = W / H; sw, shh = src.size
     cw, ch = (shh * ar, shh) if sw / shh > ar else (sw, sw / ar)

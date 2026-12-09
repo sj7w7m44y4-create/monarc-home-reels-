@@ -1,0 +1,9 @@
+{"take": "take.mp3", "end_card": true, "lines": [
+ {"text": "Before and after. Here's what actually changes when a roof gets replaced.", "title": ["BEFORE & AFTER", "A ROOF REPLACEMENT"], "shots": [{"img": "before.png", "fit": "card", "wipe_to": "after.png", "tag": "AI illustration · not a Monarc job"}]},
+ {"text": "Before: curled shingles, moss, and gutters full of debris. Here in Clark County, rain finds every weak spot.", "label": "BEFORE", "shots": [{"img": "before.png", "fit": "card", "tag": "AI illustration · not a Monarc job"}, {"img": "moss.png", "fit": "card", "tag": "AI illustration · not a Monarc job", "rain": true}]},
+ {"text": "First, the old roof comes off, all the way down to the wood, so the decking can be checked.", "label": "STEP 1 · TEAR-OFF", "shots": [{"img": "tearoff.png", "fit": "card", "tag": "AI illustration · not a Monarc job"}]},
+ {"text": "Ice and water shield goes into the valleys, where the most water runs.", "label": "STEP 2 · ICE & WATER SHIELD", "shots": [{"img": "valley.png", "fit": "card", "tag": "AI illustration · not a Monarc job"}]},
+ {"text": "Then new underlayment, new Malarkey shingles, and fresh vents.", "label": "STEP 3 · NEW SHINGLES + VENTS", "shots": [{"img": "shingles.png", "fit": "card", "tag": "AI illustration · not a Monarc job"}, {"img": "boxvents.png", "fit": "card", "tag": "AI illustration · not a Monarc job"}]},
+ {"text": "After: a clean, tight roof, backed by our twenty-year workmanship warranty.", "label": "AFTER · 20-YR WORKMANSHIP WARRANTY", "shots": [{"img": "before.png", "fit": "card", "wipe_to": "after.png", "tag": "AI illustration · not a Monarc job"}]},
+ {"text": "We're owner-operated, so there are no salespeople. Just a free, honest roof health report. Tap our profile or call the number on screen.", "label": "FREE ROOF HEALTH REPORT", "shots": [{"img": "after.png", "fit": "card", "tag": "AI illustration · not a Monarc job"}]}
+]}
