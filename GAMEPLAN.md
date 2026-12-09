@@ -123,3 +123,17 @@ Lead tracking: ask every new lead "how did you find us?" and tell Claude when on
   FREE ROOF INSPECTION, "Tap my profile to book · monarchome.com".
 - Caption: Clark County, WA in the first line, the free inspection + 360-889-2532 + monarchome.com, and end with a
   comment question (e.g. "Staples or clips? Be honest 👇") to drive engagement.
+
+## Weekly posting schedule (Logan, Dec 8 2026) - 5 posts a week, all 3 platforms
+| Day | Time (Pacific) | Type |
+|---|---|---|
+| Mon | 12:00 PM | Info / professional animated reel |
+| Tue | 12:00 PM | Funny / current trend (e.g. Roblox Town) |
+| Wed | 12:00 PM | Real job (Logan's photos/clips -> captioned reel) |
+| Thu | 12:00 PM | Info / professional animated reel |
+| Sat | 10:00 AM | Funny / current trend |
+Fri and Sun off. Swap in a storm/leak reel on the day after a big storm.
+Weekly flow: Sunday - build the 2 funny + 2 info reels and send to Logan; Logan sends real-job photos/clips by Tuesday
+night; he approves the batch once; each reel posts at its slot (Instagram + Facebook via Windsor, TikTok via Buffer).
+Before building funny reels, check what meme/trend is current (web search) - use it if it fits, otherwise Roblox Town.
+Banked Roblox Town reels (built Dec 8, ready): buckets, raccoons, wind.
