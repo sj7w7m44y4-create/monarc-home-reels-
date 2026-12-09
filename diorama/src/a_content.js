@@ -49,7 +49,7 @@
   // vertical ad layout (9:16, safe inside a 4:5 centre crop: y 285..1635, and clear of the Reels buttons below 1440)
   const AD = {
     hook: { t: [0.0, 3.2], lines: ['How many years', 'does your roof', 'have left?'], sub: 'Clark County, WA' },
-    banner: { t: [3.0, DURATION + 1], text: 'FREE Roof Health Report · Clark County' },
+    banner: { t: [3.0, 10.6], text: 'FREE Roof Health Report · Clark County' },
     captions: [
       { t: [3.9, 6.85], lines: ['The owner comes out himself.', 'No salespeople.'] },
       { t: [7.05, 10.55], lines: ['Free, honest roof health report', "even if nothing's wrong"] },

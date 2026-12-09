@@ -65,17 +65,20 @@
       ctx.font = '600 48px "Fredoka"'; ctx.fillStyle = PAL.accent; ctx.fillText(AD.hook.sub, 0, -112 + 3 * 108 - 8);
       ctx.restore(); ctx.globalAlpha = 1;
     }
-    // offer banner
+    // offer line: sits in clear sky above the scene, no box over the animation
     a = fade(AD.banner.t);
     if (a > 0) {
-      ctx.globalAlpha = a; ctx.font = '600 46px "Fredoka"'; const w = ctx.measureText(AD.banner.text).width + 70, y = 330 - (1 - K.seg(t, AD.banner.t[0], AD.banner.t[0] + 0.3, K.ease.out)) * 20;
-      pill((W - w) / 2, y, w, 84, 42, PAL.accent); ctx.fillStyle = PAL.dark; ctx.fillText(AD.banner.text, W / 2, y + 44); ctx.globalAlpha = 1;
+      ctx.globalAlpha = a; const y = 352 - (1 - K.seg(t, AD.banner.t[0], AD.banner.t[0] + 0.3, K.ease.out)) * 16;
+      ctx.font = '600 50px "Fredoka"'; ctx.shadowColor = 'rgba(20,28,40,0.35)'; ctx.shadowBlur = 14; ctx.fillStyle = '#ffffff'; ctx.fillText(AD.banner.text, W / 2, y);
+      ctx.shadowBlur = 0; ctx.globalAlpha = 1;
     }
-    // captions
+    // captions: outlined text, no box, low in the frame so the scene shows through
     for (const c of AD.captions) {
       a = fade(c.t); if (a <= 0) continue;
-      ctx.globalAlpha = a; ctx.font = '600 66px "Fredoka"'; const mw = Math.max(...c.lines.map((l) => ctx.measureText(l).width)), h = 40 + c.lines.length * 80, y = 1420 - h + (1 - K.seg(t, c.t[0], c.t[0] + 0.3, K.ease.out)) * 18;
-      pill((W - mw) / 2 - 44, y, mw + 88, h, 34, 'rgba(22,26,34,0.84)'); ctx.fillStyle = '#ffffff'; c.lines.forEach((l, i) => ctx.fillText(l, W / 2, y + 20 + 80 * (i + 0.5) + 2)); ctx.globalAlpha = 1;
+      ctx.globalAlpha = a; ctx.font = '600 60px "Fredoka"'; ctx.lineJoin = 'round';
+      const y0 = 1420 - c.lines.length * 72 + (1 - K.seg(t, c.t[0], c.t[0] + 0.3, K.ease.out)) * 14;
+      c.lines.forEach((l, i) => { const y = y0 + 72 * (i + 0.5); ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(20,24,32,0.9)'; ctx.strokeText(l, W / 2, y); ctx.fillStyle = '#ffffff'; ctx.fillText(l, W / 2, y); });
+      ctx.globalAlpha = 1;
     }
     // end card
     a = fade(AD.end.t);
@@ -245,9 +248,9 @@
       const turn = (t) => { const u = t / ANIM; return (-14 + 24 * u * (1.3 - 0.3 * u)) * D2R; };
       const toWorld = (p, th) => [p[0] * Math.cos(th) + p[2] * Math.sin(th), p[1], -p[0] * Math.sin(th) + p[2] * Math.cos(th)];
       const V = S.H > S.W;      // vertical (9:16) framing: steeper, wider lens, the tile stacked down the frame
-      const camV = {   // opens close on the rainy roof, pulls back to show the town, then follows the story in
-        orbit: K.path([[0, [32, 33, 14]], [1.6, [30, 38, 25]], [3.2, [30, 40, 30]], [5.6, [33, 38, 23]], [ANIM, [36, 37, 21]], [DURATION, [37.3, 37, 20.6]]]),
-        aim: K.path([[0, [4.45, 2.3, 0.9]], [1.6, [2.7, 0.9, 1.2]], [3.2, [2.1, 0.6, 1.7]], [5.6, [3.9, 0.95, 2.0]], [ANIM, [4.35, 0.05, 2.4]], [DURATION, [4.4, 0.05, 2.45]]]),
+      const camV = {   // opens close on the rainy roof, pulls back to show the town, then follows the story in; leaves clear sky at the top for the offer line
+        orbit: K.path([[0, [32, 33, 14]], [1.6, [30, 38, 28]], [3.2, [30, 40, 34]], [5.6, [33, 38, 29]], [ANIM, [36, 37, 26]], [DURATION, [37.3, 37, 25.5]]]),
+        aim: K.path([[0, [4.45, 2.3, 0.9]], [1.6, [2.7, 1.8, 1.0]], [3.2, [2.1, 2.1, 1.4]], [5.6, [3.9, 2.4, 1.7]], [ANIM, [4.35, 1.6, 2.1]], [DURATION, [4.4, 1.6, 2.15]]]),
       };
       const cam = V ? camV : {
         orbit: K.path([[0, [-4, 25, 25.5]], [3.2, [-1, 26, 21]], [5.6, [2, 27, 14.8]], [ANIM, [6, 28.5, 13.8]], [DURATION, [7.6, 29.0, 13.3]]]),   // degrees round, degrees up, distance
