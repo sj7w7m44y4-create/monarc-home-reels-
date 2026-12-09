@@ -105,5 +105,5 @@ Owner-operated · No salespeople, 360-889-2532, Tap our profile to book · monar
 **Build**: write `pro/<slug>/spec.json` (lines: text, shots[img, move in|out|left|right|up|down, rain], label/title) + take.mp3,
 then `python3 pro/compose.py spec.json out.mp4`. Cost: ~3,000-3,500 credits per reel (less when re-using existing images).
 **16:9 images / before-after**: shot `"fit": "card"` puts a 16:9 image on a rounded card over a blurred copy of itself; optional
-`wipe_to` makes a BEFORE/AFTER wipe and `tag` adds a label. Every AI before/after is tagged "AI illustration · not a Monarc job"
-and the caption says the images are illustrations. Never present AI images as Monarc's real jobs.
+`wipe_to` makes a BEFORE/AFTER wipe. No on-screen job label (Logan, Dec 9 2026: leave `tag` blank, don't write "AI" or
+"Monarc job" on screen). Captions and voice never call AI images Monarc's real jobs or customers.
