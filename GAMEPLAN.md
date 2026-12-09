@@ -138,7 +138,10 @@ night; he approves the batch once; each reel posts at its slot (Instagram + Face
 Before building funny reels, check what meme/trend is current (web search) - use it if it fits, otherwise Roblox Town.
 Banked Roblox Town reels (built Dec 8, ready): buckets, raccoons, wind.
 
-## Google Business Profile posts (Logan, Dec 8 2026) - 2 a week, Windsor connector `google_my_business`
+## Google Business Profile posts (Logan, Dec 8 2026) - every TUESDAY + THURSDAY until Logan says stop
+Runs automatically: scheduled task "Monarc Google Business posts (Tue + Thu)" (trig_01UHMJuBqwzbEnLwc45nRPqE), 10:17 AM Pacific.
+Tue = roof tip (LEARN_MORE button), Thu = trust/offer post (CALL button). First post went live Tue Dec 8 2026 (windstorm check).
+Windsor connector `google_my_business`
 Location `locations/10314826982740968088` (Monarc Home), action `create_local_post` (summary, photo_url = raw.githubusercontent
 URL of a JPG/PNG in `gbp/`, cta_type). Posts publish immediately, so they go out from the scheduled posting task.
 | Day | Time | Post | Photo | Button |
