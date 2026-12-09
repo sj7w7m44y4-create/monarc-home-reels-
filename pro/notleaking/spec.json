@@ -1,4 +1,4 @@
-{"take": "take.mp3", "end_card": true, "lines": [
+{"take": "take_kristen.mp3", "end_card": true, "lines": [
  {"text": "Is your roof fine just because it isn't leaking?", "title": ["NOT LEAKING", "= FINE?"], "shots": [{"img": "house.png", "move": "in"}]},
  {"text": "In Clark County, the honest answer is: not always.", "label": "CLARK COUNTY, WA", "shots": [{"img": "house.png", "move": "up"}]},
  {"text": "Most roof damage starts long before you ever see a drip.", "label": "DAMAGE STARTS EARLY", "shots": [{"img": "curled.png", "move": "in", "rain": true}]},

@@ -1,4 +1,4 @@
-{"take": "take.mp3", "end_card": true, "lines": [
+{"take": "take_kristen.mp3", "end_card": true, "lines": [
  {"text": "Before and after. Here's what actually changes when a roof gets replaced.", "title": ["BEFORE & AFTER", "A ROOF REPLACEMENT"], "shots": [{"img": "before.png", "fit": "card", "wipe_to": "after.png", "tag": "AI illustration · not a Monarc job"}]},
  {"text": "Before: curled shingles, moss, and gutters full of debris. Here in Clark County, rain finds every weak spot.", "label": "BEFORE", "shots": [{"img": "before.png", "fit": "card", "tag": "AI illustration · not a Monarc job"}, {"img": "moss.png", "fit": "card", "tag": "AI illustration · not a Monarc job", "rain": true}]},
  {"text": "First, the old roof comes off, all the way down to the wood, so the decking can be checked.", "label": "STEP 1 · TEAR-OFF", "shots": [{"img": "tearoff.png", "fit": "card", "tag": "AI illustration · not a Monarc job"}]},

@@ -1,4 +1,4 @@
-{"take": "take.mp3", "end_card": true, "lines": [
+{"take": "take_kristen.mp3", "end_card": true, "lines": [
  {"text": "Box vents or ridge vents. Which one does your attic actually need?", "title": ["BOX VENTS", "VS RIDGE VENTS"], "shots": [{"img": "boxvents.png", "move": "in"}]},
  {"text": "With Clark County's damp winters, your attic has to breathe.", "label": "CLARK COUNTY, WA", "shots": [{"img": "boxvents.png", "move": "up", "rain": true}]},
  {"text": "Without airflow, warm, moist air gets trapped. That can mean condensation, mold, and shingles that age early.", "label": "WHY VENTING MATTERS", "shots": [{"img": "attic.png", "move": "in"}]},
