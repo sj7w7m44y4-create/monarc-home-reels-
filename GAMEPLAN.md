@@ -137,3 +137,19 @@ Weekly flow: Sunday - build the 2 funny + 2 info reels and send to Logan; Logan 
 night; he approves the batch once; each reel posts at its slot (Instagram + Facebook via Windsor, TikTok via Buffer).
 Before building funny reels, check what meme/trend is current (web search) - use it if it fits, otherwise Roblox Town.
 Banked Roblox Town reels (built Dec 8, ready): buckets, raccoons, wind.
+
+## Google Business Profile posts (Logan, Dec 8 2026) - 2 a week, Windsor connector `google_my_business`
+Location `locations/10314826982740968088` (Monarc Home), action `create_local_post` (summary, photo_url = raw.githubusercontent
+URL of a JPG/PNG in `gbp/`, cta_type). Posts publish immediately, so they go out from the scheduled posting task.
+| Day | Time | Post | Photo | Button |
+|---|---|---|---|---|
+| Tue | 9:00 AM | Roof tip of the week (short version of that week's info reel) | realistic AI photo, 1K (~290 credits) | LEARN_MORE -> https://monarchome.com |
+| Fri | 9:00 AM | Proof or offer: a real job (Logan's photos) or the free inspection offer | Logan's photo / reused photo | CALL |
+Rules: mention Clark County, WA; end with "Free roof inspection · 360-889-2532"; 3-5 short helpful sentences; AI images only
+illustrate tips, never pretend to be Logan's jobs; never the word "financing".
+First 4 weeks: (1) 3 things to check after a windstorm / free inspection offer (2) moss: cute or a problem? / real job
+(3) granules in your gutters = an aging roof / free inspection before the holidays (4) check your attic during an atmospheric river / real job + 20-year workmanship warranty.
+
+## Approval -> posting (Logan: "I just say yes and you handle the rest")
+Sunday: send the week (reels + 2 Google posts). After Logan's yes: create one scheduled task per post slot that posts it on
+every platform, logs it in content/log.md, and checks a post did not already go live before any retry. Nothing posts without the yes.
