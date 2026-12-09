@@ -5,9 +5,47 @@ When Logan names a style ("make a Roblox Town reel about X"), build it exactly a
 ## Style 1: "Roblox Town" (approved Dec 8 2026, "literally perfect")
 Reference video: `videos/2026-12-08-clark-county-lights-ghl.mp4` (Clark County Christmas lights). Match it.
 
-**Format**: viral "In this town..." Roblox-style story. 15-25 s, 1080x1920, 30 fps, H.264 + AAC.
+**Format**: viral "In this town..." Roblox-style story. 1080x1920, 30 fps, H.264 + AAC.
+New reels (from Dec 9 2026): 45-60 s, script shape "In this town v2" below. The banked 15-25 s reels (buckets, raccoons, wind,
+gutters) keep the old shape.
 
-**Script shape** (lines.json, one sentence per beat):
+### LOCKED vs CHANGES EVERY REEL (Logan, Dec 9 2026 - "DO NOT do anything different")
+**LOCKED - copy the last Roblox reel exactly (`videos/2026-12-10-gutters.mp4`, `roblox/web/episodes/gutters.js`):**
+- Voice: the locked voiceover in content/voice.md (ElevenLabs Adam, eleven_v4, ratio 1.438, Logan's huss.wav). No new voice, model,
+  ratio, effects or delivery tags.
+- Animation style: blocky R6 characters with canvas faces, the same character rig, poses and moves, camera moves (camPath, slow
+  push-ins), depth of field, soft bloom, vignette, macro close-ups for problem/fix beats, jump cuts on each huss breath.
+- Logan's character: black shirt, blue jeans, black beanie with white trim, smug/determined faces.
+- Captions, pin tag look, end card, sound design, loudness, safe areas, render settings, build pipeline.
+
+**CHANGES EVERY REEL - never copy-paste the last town:**
+- House styles (shape, size, stories, porch, garage, roof shape), siding and roof colours, street layout, trees and props,
+  time of day, sky, lighting, weather, season. Neighbour characters' clothes and names change too.
+- Pick a town from the table below. No two reels in a row share a town, house style, palette or lighting. Log the town in
+  content/log.md so the next reel picks a different one. The pin tag reads "📍 <Town>, Clark County WA".
+- New looks are added as NEW presets (engine.js LOOKS, kit.js town builders). Never edit the existing golden/day/storm presets.
+
+| Town | Houses | Setting and props | Light and weather |
+| --- | --- | --- | --- |
+| Battle Ground | single-story ranch ramblers, wide low roofs | acreage, wood fences, red barn, wet pasture | flat silver overcast morning |
+| Camas | old craftsman two-stories, deep porches | hillside street, big maples, paper-mill smokestack in the distance | blue hour, warm lit windows |
+| Ridgefield | new-build modern farmhouses, white/black/gray | tidy subdivision, matching mailboxes, young trees | crisp cold sun, frost on lawns |
+| Washougal | A-frame cabins and river homes | river bank, tall Douglas firs, boat on a trailer | morning river fog, teal tint |
+| La Center | small-town main street plus split-levels | brick storefronts, one stop sign | drizzle at dusk, shiny wet street |
+| Hazel Dell | 1970s split-levels and tri-levels | carports, chain-link fences, old pickups | gray noon, light mist |
+| Salmon Creek | two-story suburban, 3-car garages | cul-de-sac, basketball hoops, kids' bikes | pink sunset |
+| Brush Prairie | farmhouse at the end of a gravel drive | horse fence, hay bales, tractor | clear cold night, moon, porch lights |
+| Hockinson | log homes on a hill | tall timber, woodpile, firewood smoke | light snow dusting |
+| Vancouver (Uptown) | narrow old bungalows and Victorians | street trees, string lights, parked cars | night, wet reflections |
+
+### Script shape "In this town v2" (Logan's prompt, Dec 9 2026; all new funny reels)
+Write a 45-to-60 second vertical short script starting with: "In this town, [an impossible rule]." Deadpan and fast, 7-9 words
+a sentence on average. The rule works by a specific number. 2-3 quick examples with named characters. Personal turn: "Me?" =
+Logan, the roofer, Monarc Home. End on a sharp twist, no moral. Must include: "Clark County" in the voiceover, a real roof problem,
+the free honest roof health report, owner-operated / no salespeople, "Huss huss huss" (Logan's clip). Then the two end-card
+lines below (`endcard` line + "Free roof inspections. Tap my profile.").
+
+**Script shape (old, 15-25 s)** (lines.json, one sentence per beat):
 1. Hook: "In Clark County, Washington, everyone <does the wrong thing>." (Clark County ALWAYS in the first line)
 2. Why that's bad, in one plain sentence (the problem).
 3. "Everyone... except me."

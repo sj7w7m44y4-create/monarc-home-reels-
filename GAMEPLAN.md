@@ -124,19 +124,20 @@ Lead tracking: ask every new lead "how did you find us?" and tell Claude when on
 - Caption: Clark County, WA in the first line, the free inspection + 360-889-2532 + monarchome.com, and end with a
   comment question (e.g. "Staples or clips? Be honest 👇") to drive engagement.
 
-## Weekly posting schedule (Logan, Dec 8 2026) - 5 posts a week, all 3 platforms
+## Weekly posting schedule (Logan, Dec 9 2026) - 5 reels a week, all 3 platforms. ON HOLD until Logan says go.
 | Day | Time (Pacific) | Type |
 |---|---|---|
-| Mon | 12:00 PM | Info / professional animated reel |
-| Tue | 12:00 PM | Funny / current trend (e.g. Roblox Town) |
-| Wed | 12:00 PM | Real job (Logan's photos/clips -> captioned reel) |
-| Thu | 12:00 PM | Info / professional animated reel |
-| Sat | 10:00 AM | Funny / current trend |
-Fri and Sun off. Swap in a storm/leak reel on the day after a big storm.
-Weekly flow: Sunday - build the 2 funny + 2 info reels and send to Logan; Logan sends real-job photos/clips by Tuesday
-night; he approves the batch once; each reel posts at its slot (Instagram + Facebook via Windsor, TikTok via Buffer).
-Before building funny reels, check what meme/trend is current (web search) - use it if it fits, otherwise Roblox Town.
-Banked Roblox Town reels (built Dec 8, ready): buckets, raccoons, wind.
+| Mon | 12:00 PM | Info / homeowner-question reel (Monarc Pro) |
+| Tue | 12:00 PM | Funny "In this town v2" (Roblox Town, NEW town each time - STYLES.md) |
+| Wed | 12:00 PM | Before & after + the info behind it (illustrated, labeled "Illustration"; real Monarc photos only if Logan sends them) |
+| Thu | 12:00 PM | Info / homeowner-question reel (Monarc Pro) |
+| Sat | 10:00 AM | Funny "In this town v2" (Roblox Town, NEW town each time) |
+Fri and Sun off. Swap in a storm/leak reel on the day after a big storm. Thu Dec 25: short Merry Christmas post instead of the info reel.
+No real job photos/clips needed from Logan. Weekly flow: Sunday - build the week's 5 reels and send to Logan; he approves the
+batch once; each reel posts at its slot (Instagram + Facebook via Windsor, TikTok via Buffer).
+Funny reels: Roblox Town look + locked voice, exactly as the last one (gutters), but the town/houses/lighting change every reel.
+Credits: ~9-10k ElevenLabs credits a week (40k/month plan). If a month runs short, Thursday switches to a cheaper style.
+Banked Roblox Town reels (old 15-25 s shape, ready): buckets, raccoons, wind, gutters.
 
 ## Google Business Profile posts (Logan, Dec 8 2026) - every TUESDAY + THURSDAY until Logan says stop
 Runs automatically: scheduled task "Monarc Google Business posts (Tue + Thu)" (trig_01UHMJuBqwzbEnLwc45nRPqE), 10:17 AM Pacific.
@@ -146,15 +147,15 @@ Location `locations/10314826982740968088` (Monarc Home), action `create_local_po
 URL of a JPG/PNG in `gbp/`, cta_type). Posts publish immediately, so they go out from the scheduled posting task.
 | Day | Time | Post | Photo | Button |
 |---|---|---|---|---|
-| Tue | 9:00 AM | Roof tip of the week (short version of that week's info reel) | realistic AI photo, 1K (~290 credits) | LEARN_MORE -> https://monarchome.com |
-| Fri | 9:00 AM | Proof or offer: a real job (Logan's photos) or the free inspection offer | Logan's photo / reused photo | CALL |
+| Tue | 10:17 AM | Roof tip of the week | Logan's real photo first; realistic AI photo (~290 credits) only as fallback | LEARN_MORE -> https://monarchome.com |
+| Thu | 10:17 AM | Trust or offer post (owner-operated, free honest roof health report) | Logan's real photo first | CALL |
 Rules: mention Clark County, WA; end with "Free roof inspection · 360-889-2532"; 3-5 short helpful sentences; AI images only
 illustrate tips, never pretend to be Logan's jobs; never the word "financing".
-First 4 weeks: (1) 3 things to check after a windstorm / free inspection offer (2) moss: cute or a problem? / real job
+(Original first-4-weeks plan; the scheduled task now posts Logan's approved queue first.) (1) 3 things to check after a windstorm / free inspection offer (2) moss: cute or a problem? / real job
 (3) granules in your gutters = an aging roof / free inspection before the holidays (4) check your attic during an atmospheric river / real job + 20-year workmanship warranty.
 
 ## Approval -> posting (Logan: "I just say yes and you handle the rest")
-Sunday: send the week (reels + 2 Google posts). After Logan's yes: create one scheduled task per post slot that posts it on
+Sunday: send the week (5 reels; Google posts run on their own task). After Logan's yes: create one scheduled task per post slot that posts it on
 every platform, logs it in content/log.md, and checks a post did not already go live before any retry. Nothing posts without the yes.
 
 ## EVERY post, every platform, every style (Logan, Dec 8 2026)
