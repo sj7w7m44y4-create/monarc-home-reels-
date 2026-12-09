@@ -47,6 +47,7 @@ def frame_of(sh, t):
     ar = W / H; sw, shh = src.size
     cw, ch = (shh * ar, shh) if sw / shh > ar else (sw, sw / ar)
     mv = sh.get("move", "in"); z = 1.0 + 0.10 * (u if mv != "out" else 1 - u)
+    if mv == "punch": tt = t - sh["t0"]; z = 1.0 + 0.18 * max(0, 1 - tt / 0.35) ** 2 + 0.06 * u   # snap-zoom on the first frames
     cw, ch = cw / z, ch / z
     dx = {"left": -0.05, "right": 0.05}.get(mv, 0) * u * sw; dy = {"up": -0.05, "down": 0.05}.get(mv, 0) * u * shh
     cx, cy = sw / 2 + dx, shh / 2 + dy
@@ -59,6 +60,15 @@ def rain(fr, t):
     for (x, y0, L, s) in streaks:
         yy = (y0 + t * 2400 * s) % (H + 200) - 200; xx = (x - t * 180 * s) % W
         d.line([(xx, yy), (xx - 0.12 * L, yy + L)], fill=(225, 232, 240, 65), width=2)
+PLINKS = []
+def drip(fr, sh, t):
+    x, y0, y1, per = sh["drip"]; d = ImageDraw.Draw(fr, "RGBA")
+    k = ((t - sh["t0"]) % per) / per
+    X, Y0, Y1 = x * W, y0 * H, y1 * H
+    if k < 0.55: r = 6 + 12 * k; d.ellipse([X - r * 0.8, Y0, X + r * 0.8, Y0 + r * 1.7], fill=(210, 228, 240, 170))
+    else:
+        q = (k - 0.55) / 0.45; Y = Y0 + (Y1 - Y0) * q * q; d.ellipse([X - 9, Y, X + 9, Y + 28], fill=(210, 228, 240, 190))
+    if 0 < k < 0.08 and t > sh["t0"] + 0.05: d.ellipse([X - 40 * k / 0.08, Y1 + 10, X + 40 * k / 0.08, Y1 + 22], outline=(220, 235, 245, 160), width=3)
 TOP = Image.new("L", (1, H)); [TOP.putpixel((0, yy), int(150 * max(0, 1 - yy / 760) ** 1.4)) for yy in range(H)]; TOP = TOP.resize((W, H))
 BOT = Image.new("L", (1, H)); [BOT.putpixel((0, yy), int(170 * max(0, (yy - 1000) / 920) ** 1.2)) for yy in range(H)]; BOT = BOT.resize((W, H))
 DARK = Image.new("RGB", (W, H), (8, 10, 14))
@@ -99,14 +109,16 @@ for i in range(int(DUR * FPS)):
     if k + 1 < len(shots) and t > shots[k + 1]["t0"] - XF:                 # crossfade into the next shot
         fr = Image.blend(fr, frame_of(shots[k + 1], t), (t - (shots[k + 1]["t0"] - XF)) / XF)
     if sh.get("rain"): rain(fr, t)
+    if sh.get("drip"): drip(fr, sh, t)
     L = spec["lines"][sh["line"]]
     fr = Image.composite(DARK, fr, BOT)
     if L.get("title"): fr = Image.composite(DARK, fr, TOP)
     d = ImageDraw.Draw(fr, "RGBA")
     lt = t - timing[sh["line"]][0]
     if L.get("title"):
-        a = min(1, max(0, (t - shots[0]["t0"]) / 0.25)) if sh["line"] == 0 else 1
-        for li_, line in enumerate(L["title"]): centered(d, line, F_TITLE, 270 + li_ * 128, (255, 255, 255, int(255 * a)), 5)
+        a = 1 if (sh["line"] != 0 or spec.get("hook_instant")) else min(1, max(0, (t - shots[0]["t0"]) / 0.25))
+        FT = font("Oswald-Bold.ttf", L.get("title_size", 112)) if L.get("title_size") else F_TITLE
+        for li_, line in enumerate(L["title"]): centered(d, line, FT, L.get("title_y", 270) + li_ * int(FT.size * 1.14), (255, 255, 255, int(255 * a)), 5)
     if L.get("label"):
         b_ = min(1, max(0, (lt + 0.1) / 0.3)); tw = d.textlength(L["label"], font=F_LABEL); x = (W - tw) / 2 - 40
         d.rounded_rectangle([x - 30, 328, x + tw + 30, 422], 14, fill=(245, 197, 66, int(240 * b_))); d.text((x, 336), L["label"], font=F_LABEL, fill=(10, 10, 10, int(255 * b_)))
@@ -124,6 +136,13 @@ env = np.zeros(n)
 for s in shots:
     if s.get("rain"): env[int(s["t0"] * SR):int(s["t1"] * SR)] = 1
 env = np.convolve(env, np.ones(int(0.3 * SR)) / int(0.3 * SR), "same"); bed = noise * env
+for s_ in shots:                                  # a plink every time a drip lands in the bucket
+    if s_.get("drip"):
+        per = s_["drip"][3]; tt = s_["t0"] + per
+        while tt < s_["t1"]:
+            i = int(tt * SR); m = int(0.12 * SR); ts = np.arange(m) / SR
+            if i + m < n: bed[i:i + m] += 0.35 * np.sin(2 * np.pi * (1400 - 500 * ts / 0.12) * ts) * np.exp(-ts * 45)
+            tt += per
 mix = bed + np.pad(voice, (0, max(0, n - len(voice))))[:n] * 0.9
 sf.write(out + ".a.wav", np.stack([mix, mix], 1) / max(1, np.abs(mix).max() / 0.95), SR)
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", out + ".v.mp4", "-i", out + ".a.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
