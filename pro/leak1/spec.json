@@ -1,4 +1,4 @@
-{"take": "take.mp3", "end_card": true, "hook_instant": true, "lines": [
+{"take": "take_trim.mp3", "end_card": true, "hook_instant": true, "lines": [
  {"text": "Stop scrolling. Your roof could be leaking right now... and you'd have no idea.",
   "title": ["CLARK COUNTY:", "IS YOUR ROOF", "LEAKING RIGHT NOW?"], "title_y": 610, "title_size": 94,
   "shots": [{"img": "bucket.png", "move": "punch", "drip": [0.505, 0.2, 0.745, 0.9]}]},
@@ -7,6 +7,6 @@
  {"text": "Granules in your gutters.", "label": "SIGN #1  GRANULES IN THE GUTTERS", "shots": [{"img": "hook.png", "move": "in", "rain": true}]},
  {"text": "Curled or lifted shingle edges.", "label": "SIGN #2  CURLED OR LIFTED EDGES", "shots": [{"img": "curled.png", "move": "in", "rain": true}]},
  {"text": "Stains in your attic.", "label": "SIGN #3  STAINS IN THE ATTIC", "shots": [{"img": "attic.png", "move": "in"}]},
- {"text": "Spot one? We're owner-operated, no salespeople. Get a free, honest roof health report. Follow for part two: repair or replace?",
+ {"text": "Spot one? We're owner-operated, no salespeople. Get a free, honest roof health report.",
   "label": "FREE ROOF HEALTH REPORT", "shots": [{"img": "newroof.png", "move": "in"}]}
 ]}
