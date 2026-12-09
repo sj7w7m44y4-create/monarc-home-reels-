@@ -63,7 +63,7 @@ lines below (`endcard` line + "Free roof inspections. Tap my profile.").
 5. The fix in short punchy fragments ("Clips. Zero holes. Zero leaks.").
 6. Time jump ("January.") -> the neighbours' consequence (funny, exaggerated).
 7. "Mine is <fine>." (smug Logan)
-8. `endcard` line: "Clark County's number one roofer... according to my mom." (the #1 claim is only ever this joke)
+8. `endcard` line: "Clark County's number one roofer." (said straight since Dec 9 2026; the old banked reels say "according to my mom")
 9. "Free roof inspections. Tap my profile."
 
 **Look** (Blender assets + three.js, `roblox/web/engine.js`): blocky R6 Roblox characters with canvas faces, pastel houses,
@@ -78,7 +78,7 @@ pitched up by the locked ratio 1.438 (Roblox meme sound). Huss = Logan's clip `r
 #FFE14D, 2-3 words at a time, mid-screen (y 1190, centred at x 455 to stay clear of the right-hand buttons). Huss caption
 bigger, all yellow. 📍 "Clark County, WA" pin tag for the first 3 s.
 
-**End card**: black, Monarc logo, "CLARK COUNTY'S #1 ROOFER*" + "*according to my mom", 360-889-2532 in Kaushan Script,
+**End card**: black, Monarc logo, "CLARK COUNTY'S #1 ROOFER" + "Owner-operated · No salespeople" (no mom line since Dec 9 2026), 360-889-2532 in Kaushan Script,
 yellow FREE ROOF INSPECTION button, "Tap my profile to book / monarchome.com". Starts on the `endcard` line.
 
 **Sound**: light effects only (thunks, clicks, whoosh), no music, no beeps, one fixed loudness (-14 LUFS).
@@ -103,4 +103,7 @@ Speaks as WE (the company), never "I". Lines separated by "[long pause]".
 report. Tap our profile or call the number on screen." End card: logo, FREE HONEST ROOF HEALTH REPORT,
 Owner-operated · No salespeople, 360-889-2532, Tap our profile to book · monarchome.com, Clark County, WA.
 **Build**: write `pro/<slug>/spec.json` (lines: text, shots[img, move in|out|left|right|up|down, rain], label/title) + take.mp3,
-then `python3 pro/compose.py spec.json out.mp4`. Cost: ~3,000-3,500 credits per reel.
+then `python3 pro/compose.py spec.json out.mp4`. Cost: ~3,000-3,500 credits per reel (less when re-using existing images).
+**16:9 images / before-after**: shot `"fit": "card"` puts a 16:9 image on a rounded card over a blurred copy of itself; optional
+`wipe_to` makes a BEFORE/AFTER wipe and `tag` adds a label. Every AI before/after is tagged "AI illustration · not a Monarc job"
+and the caption says the images are illustrations. Never present AI images as Monarc's real jobs.
